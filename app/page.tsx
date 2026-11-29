@@ -1,10 +1,11 @@
 import Image from 'next/image';
-import { ArrowRight, Award, Building2, Camera, ChevronDown, Clock, FileCheck2, Gem, Mail, MapPin, Phone, ShieldCheck, Tag, Wrench } from 'lucide-react';
+import { ArrowRight, Award, Building2, ChevronDown, Clock, Gem, Mail, MapPin, Phone, ShieldCheck, Tag } from 'lucide-react';
 import Hero from '@/components/Hero';
 import StatsBar from '@/components/StatsBar';
 import ServicesExplorer from '@/components/ServicesExplorer';
 import LocationsSection from '@/components/LocationsSection';
 import Newsletter from '@/components/Newsletter';
+import HowItWorks from '@/components/HowItWorks';
 import Reveal from '@/components/Reveal';
 import ProjectGallery from '@/components/ProjectGallery';
 import QuoteForm from '@/components/QuoteForm';
@@ -34,11 +35,6 @@ const reasons = [
   { icon: ShieldCheck, title: 'Accredited & trusted', text: `AGWA member #${site.agwa} and an NSW Government supplier.` },
 ];
 
-const steps = [
-  { icon: Camera, title: 'Call or send photos', text: 'Ring us 24/7 or send photos and measurements through the quote form.' },
-  { icon: FileCheck2, title: 'Get a free quote', text: 'We confirm the glass, the price and a time that suits you.' },
-  { icon: Wrench, title: 'Fixed and fitted', text: 'Our glaziers make it safe, then repair or install with a tidy finish.' },
-];
 
 export default function Home() {
   return (
@@ -99,27 +95,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Process */}
-        <div className="container mt-20">
-          <Reveal>
-            <p className="text-center text-sm font-semibold uppercase tracking-[0.2em] text-navy/45">How it works</p>
-          </Reveal>
-          <ol className="relative mt-10 grid gap-6 md:grid-cols-3">
-            <div className="absolute left-[16%] right-[16%] top-8 hidden h-0.5 bg-gradient-to-r from-brand/0 via-brand/50 to-brand/0 md:block" aria-hidden />
-            {steps.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.12}>
-                <li className="group relative text-center">
-                  <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-navy text-white shadow-card transition-all duration-300 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-brand">
-                    <s.icon className="h-7 w-7" />
-                    <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-brand text-xs font-bold">{i + 1}</span>
-                  </span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-navy">{s.title}</h3>
-                  <p className="mx-auto mt-2 max-w-xs text-navy/65">{s.text}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+        <HowItWorks />
       </section>
 
       {/* Projects */}

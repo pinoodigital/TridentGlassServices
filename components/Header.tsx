@@ -27,29 +27,18 @@ export default function Header() {
 
   return (
     <>
-      {holiday.enabled && (
-        <div className="relative z-50 overflow-hidden bg-gradient-to-r from-brand-600 via-brand to-brand-600 text-white">
-          <div className="container flex h-9 items-center justify-center gap-2 text-center text-[13px] font-medium">
-            <Snowflake className="h-3.5 w-3.5 shrink-0 animate-[spin_6s_linear_infinite]" aria-hidden />
+      {/* Top bar */}
+      <div className={`relative z-50 text-white ${holiday.enabled ? 'bg-gradient-to-r from-brand-600 via-brand to-brand-600' : 'bg-navy-900'}`}>
+        <div className="container flex h-9 items-center justify-between gap-4 text-[13px] font-medium">
+          <p className="flex min-w-0 items-center gap-2">
+            {holiday.enabled ? <Snowflake className="h-3.5 w-3.5 shrink-0 animate-[spin_6s_linear_infinite]" aria-hidden /> : <Zap className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />}
             <span className="truncate">
-              {holiday.message}
-              <span className="hidden text-white/80 md:inline"> {holiday.note}</span>
-            </span>
-          </div>
-        </div>
-      )}
-      {/* Emergency strip */}
-      <div className="relative z-50 bg-navy-900 text-white">
-        <div className="container flex h-10 items-center justify-between gap-4 text-[13px]">
-          <p className="flex items-center gap-2 truncate">
-            <Zap className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />
-            <span className="truncate">
-              <span className="font-semibold">24/7 emergency glass repairs</span>
-              <span className="hidden text-white/60 sm:inline"> · Same-day response across Sydney</span>
+              {holiday.enabled ? holiday.message : '24/7 emergency glass repairs'}
+              <span className="hidden opacity-80 lg:inline"> {holiday.enabled ? holiday.note : '· Same-day response across Sydney'}</span>
             </span>
           </p>
-          <a href={site.phoneHref} className="hidden shrink-0 font-semibold text-white hover:text-brand sm:block">
-            {site.phone}
+          <a href={site.phoneHref} className="hidden shrink-0 items-center gap-1.5 font-semibold hover:opacity-80 sm:inline-flex">
+            <Phone className="h-3.5 w-3.5" aria-hidden /> {site.phone} · 24/7
           </a>
         </div>
       </div>

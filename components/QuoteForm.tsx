@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { services, site } from '@/lib/site';
 
@@ -8,6 +8,21 @@ import { services, site } from '@/lib/site';
 // To receive submissions directly, connect it to a form service or an API route.
 export default function QuoteForm({ dark = false }: { dark?: boolean }) {
   const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const { service, suburb } = (e as CustomEvent<{ service?: string; suburb?: string }>).detail ?? {};
+      const f = formRef.current;
+      if (!f) return;
+      const sel = f.elements.namedItem('service') as HTMLSelectElement | null;
+      const sub = f.elements.namedItem('suburb') as HTMLInputElement | null;
+      if (sel && service) sel.value = service;
+      if (sub && suburb) sub.value = suburb;
+      setTimeout(() => (f.elements.namedItem('name') as HTMLInputElement | null)?.focus({ preventScroll: true }), 700);
+    };
+    window.addEventListener('tg:prefill', onPrefill);
+    return () => window.removeEventListener('tg:prefill', onPrefill);
+  }, []);
   const field = `w-full rounded-2xl border px-4 py-3.5 text-[15px] outline-none transition focus:ring-4 ${
     dark
       ? 'border-white/15 bg-white/10 text-white placeholder:text-white/40 focus:border-brand focus:ring-brand/20'
@@ -46,7 +61,7 @@ export default function QuoteForm({ dark = false }: { dark?: boolean }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
       <div>
         <label htmlFor="name" className={label}>Name</label>
         <input id="name" name="name" required autoComplete="name" placeholder="Your name" className={field} />

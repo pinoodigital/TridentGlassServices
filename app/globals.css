@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink antialiased; overflow-x: clip; }
+  ::selection { @apply bg-brand text-white; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
+  .btn-primary { @apply btn bg-brand text-white shadow-[0_8px_24px_-8px_rgba(252,110,8,.65)] hover:bg-brand-600 hover:-translate-y-0.5; }
+  .btn-dark { @apply btn bg-navy text-white hover:bg-navy-700 hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20; }
+  .btn-outline { @apply btn border border-navy/15 text-navy hover:border-navy/40 hover:bg-navy/5; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand; }
+  .eyebrow::before { content: ''; @apply h-px w-8 bg-brand; }
+  .h-section { @apply font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-navy sm:text-4xl lg:text-5xl; }
+  .glass { @apply border border-white/20 bg-white/10 backdrop-blur-xl; }
+  .shine { @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 group-hover:animate-shine; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Holiday snow */
+@keyframes snowfall {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0); opacity: 0; }
+}
+.snowflake { animation: snowfall linear infinite; filter: blur(.3px); }
+
+/* Map */
+.leaflet-container { isolation: isolate; font-family: var(--font-inter), system-ui, sans-serif; background: #EAE6DF; }
+.tg-tiles { filter: saturate(.8) contrast(1.03); }
+.tg-fallback.leaflet-container { background: #CFE3EE; }
+.tg-pin { position: relative; display: grid; place-items: end center; width: 34px; height: 46px; transition: transform .2s; }
+.tg-pin:hover { transform: translateY(-3px); }
+.tg-dot { width: 18px; height: 18px; margin-bottom: 4px; border-radius: 9999px; background: #001736; border: 3px solid #fff; box-shadow: 0 0 0 3px rgba(252,110,8,.55), 0 4px 10px rgba(0,23,54,.35); }
+.tg-pin--active svg { filter: drop-shadow(0 6px 10px rgba(0,23,54,.35)); animation: tg-drop .5s cubic-bezier(.22,1,.36,1); }
+.tg-pin__pulse { position: absolute; bottom: -6px; left: 50%; width: 26px; height: 10px; margin-left: -13px; border-radius: 9999px; background: rgba(252,110,8,.45); animation: tg-pulse 1.8s ease-out infinite; }
+@keyframes tg-drop { from { transform: translateY(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tg-pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.tg-hq { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #001736; color: #FC6E08; font-weight: 900; font-size: 18px; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,23,54,.4); }
+.leaflet-tooltip.tg-tip { border: 0; border-radius: 12px; padding: 8px 12px; color: #001736; box-shadow: 0 10px 30px -8px rgba(0,23,54,.35); }
+.leaflet-tooltip.tg-tip span { color: rgba(0,23,54,.55); font-size: 12px; }
+.leaflet-control-zoom a { width: 38px !important; height: 38px !important; line-height: 36px !important; color: #001736 !important; }
+.leaflet-bar { border: 0 !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 10px 30px -10px rgba(0,23,54,.4) !important; }

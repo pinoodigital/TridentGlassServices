@@ -100,9 +100,17 @@ export default function Home() {
 
       {/* Projects */}
       <section id="projects" className="container scroll-mt-20 py-20 sm:py-28">
-        <SectionHeading eyebrow="Recent work" title={<>Real jobs. <span className="text-brand">Real results.</span></>} intro="A look at recent glazing work by our team around Sydney. Tap any photo to view it full size." />
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading eyebrow="Recent work" title={<>Real jobs. <span className="text-brand">Real results.</span></>} intro="Recent glazing work by our team around Sydney. Tap a photo to see it full size." />
+          <Reveal>
+            <div className="flex items-center gap-3 rounded-2xl border border-navy/10 bg-white px-5 py-4 shadow-card">
+              <span className="font-display text-4xl font-black text-brand">{projects.length}</span>
+              <span className="text-sm font-semibold leading-tight text-navy/70">recent projects<br />across Sydney</span>
+            </div>
+          </Reveal>
+        </div>
         <div className="mt-10">
-          <ProjectGallery items={projects} limit={9} />
+          <ProjectGallery items={projects} />
         </div>
       </section>
 

@@ -52,7 +52,7 @@ export default function Header() {
       >
         <div className="container flex h-[76px] items-center justify-between gap-6">
           <Link href="/" className="relative block h-10 w-[148px] shrink-0" aria-label="Trident Glass Services home">
-            <Image src={overHero ? '/logo-white.png' : '/logo.png'} alt="Trident Glass Services" fill priority className="object-contain object-left" sizes="148px" />
+            <Image src="/logo.png" alt="Trident Glass Services" fill priority className="object-contain object-left" sizes="148px" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -63,8 +63,8 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   className={`nav-link rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
-                    overHero ? 'text-white/85 hover:bg-white/10 hover:text-white' : 'text-navy/75 hover:bg-navy/5 hover:text-navy'
-                  } ${active ? (overHero ? 'bg-white/15 text-white' : 'bg-navy/5 text-navy') : ''}`}
+                    'text-navy/75 hover:bg-navy/5 hover:text-navy'
+                  } ${active ? 'bg-navy/5 text-navy' : ''}`}
                 >
                   {item.label}
                 </a>
@@ -76,7 +76,7 @@ export default function Header() {
             <a
               href={site.phoneHref}
               className={`hidden items-center gap-2 rounded-full px-4 py-2.5 text-[15px] font-semibold md:inline-flex ${
-                overHero ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy/5'
+                'text-navy hover:bg-navy/5'
               }`}
             >
               <Phone className="h-4 w-4 text-brand" aria-hidden /> {site.phone}
@@ -87,7 +87,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className={`grid h-11 w-11 place-items-center rounded-full lg:hidden ${overHero ? 'text-white hover:bg-white/10' : 'text-navy hover:bg-navy/5'}`}
+              className={`grid h-11 w-11 place-items-center rounded-full lg:hidden ${'text-navy hover:bg-navy/5'}`}
               aria-label="Open menu"
             >
               <Menu className="h-6 w-6" />

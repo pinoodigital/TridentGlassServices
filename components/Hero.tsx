@@ -68,30 +68,23 @@ export default function Hero() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-navy-900 pt-[76px]"
+      className="relative isolate overflow-hidden bg-white pt-[76px]"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - r.left) / r.width - 0.5);
         my.set((e.clientY - r.top) / r.height - 0.5);
       }}
     >
-      {/* Background: the current project photo, softened */}
-      <div className="absolute inset-0 -z-20">
-        <AnimatePresence initial={false}>
-          <motion.div key={front} className="absolute inset-0" initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1.02 }} exit={{ opacity: 0 }} transition={{ opacity: { duration: 1.4 }, scale: { duration: 6, ease: 'linear' } }}>
-            <Image src={stack[front].src} alt="" fill priority={front === 0} sizes="100vw" className="scale-110 object-cover blur-[6px]" />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,#000E22_0%,rgba(0,14,34,.96)_42%,rgba(0,23,54,.82)_70%,rgba(0,23,54,.7)_100%)]" />
-      <div className="absolute -left-40 top-1/4 -z-10 h-[34rem] w-[34rem] rounded-full bg-brand/20 blur-[140px]" />
-      <div className="absolute -right-20 bottom-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-sky-500/10 blur-[120px]" />
-      <div className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_30%_45%,black,transparent_70%)]" />
+      {/* Background: light, warm */}
+      <div className="absolute inset-0 -z-20 bg-gradient-to-br from-[#FFF8F2] via-white to-[#EEF3FA]" />
+      <div className="absolute -left-32 top-10 -z-10 h-[34rem] w-[34rem] rounded-full bg-brand/15 blur-[130px]" />
+      <div className="absolute -right-24 bottom-0 -z-10 h-[30rem] w-[30rem] rounded-full bg-sky-300/25 blur-[120px]" />
+      <div className="absolute inset-0 -z-10 opacity-[0.5] [background-image:linear-gradient(rgba(0,23,54,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(0,23,54,.06)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_35%_45%,black,transparent_70%)]" />
 
       {holiday.enabled && !reduce && (
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
           {flakes.map((f, i) => (
-            <span key={i} className="snowflake absolute -top-4 rounded-full bg-white/60" style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDelay: `${f.delay}s`, animationDuration: `${f.dur}s`, ['--drift' as string]: `${f.drift}px` }} />
+            <span key={i} className="snowflake absolute -top-4 rounded-full bg-brand/25" style={{ left: `${f.left}%`, width: f.size, height: f.size, animationDelay: `${f.delay}s`, animationDuration: `${f.dur}s`, ['--drift' as string]: `${f.drift}px` }} />
           ))}
         </div>
       )}
@@ -100,8 +93,8 @@ export default function Hero() {
         {/* Left */}
         <div className="lg:col-span-7">
           <motion.div initial={reduce ? false : { y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6 }} className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] py-1.5 pl-1.5 pr-4 text-sm text-white/85 backdrop-blur">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white/80 py-1.5 pl-1.5 pr-4 text-sm text-navy/75 shadow-sm backdrop-blur">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700">
                 <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
                 On call now
               </span>
@@ -109,13 +102,13 @@ export default function Hero() {
             </span>
           </motion.div>
 
-          <h1 className="mt-6 font-display text-[2.15rem] font-black leading-[1.03] tracking-tight text-white min-[400px]:text-[2.6rem] sm:text-6xl xl:text-[4.4rem]">
+          <h1 className="mt-6 font-display text-[2.15rem] font-black leading-[1.03] tracking-tight text-navy min-[400px]:text-[2.6rem] sm:text-6xl xl:text-[4.4rem]">
             Expert glaziers&nbsp;for
             <span className="relative mt-1 block h-[1.15em] overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={word}
-                  className="absolute left-0 top-0 whitespace-nowrap bg-gradient-to-r from-brand via-[#FF8F3D] to-[#FFC08F] bg-clip-text text-transparent"
+                  className="absolute left-0 top-0 whitespace-nowrap bg-gradient-to-r from-brand-600 via-brand to-[#FF9A52] bg-clip-text text-transparent"
                   initial={{ y: '100%', opacity: 0, filter: 'blur(6px)' }}
                   animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
                   exit={{ y: '-100%', opacity: 0, filter: 'blur(6px)' }}
@@ -127,7 +120,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-navy/65">
             Emergency repairs day or night, same-day fixes and custom installations for homes and businesses across Sydney.
           </p>
 
@@ -137,13 +130,13 @@ export default function Hero() {
             initial={reduce ? false : { y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative mt-8 max-w-xl overflow-hidden rounded-[1.75rem] border border-white/15 bg-white/[.07] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)] backdrop-blur-xl sm:p-5"
+            className="relative mt-8 max-w-xl overflow-hidden rounded-[1.75rem] border border-navy/10 bg-white/90 p-4 shadow-[0_30px_60px_-30px_rgba(0,23,54,.35)] backdrop-blur-xl sm:p-5"
           >
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-white">What do you need fixed or fitted?</p>
-              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-white/75">
-                <span className={`relative h-5 w-9 rounded-full transition-colors ${urgent ? 'bg-red-500' : 'bg-white/20'}`}>
+              <p className="text-sm font-semibold text-navy">What do you need fixed or fitted?</p>
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-navy/60">
+                <span className={`relative h-5 w-9 rounded-full transition-colors ${urgent ? 'bg-red-500' : 'bg-navy/15'}`}>
                   <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${urgent ? 'left-[18px]' : 'left-0.5'}`} />
                 </span>
                 <input type="checkbox" className="sr-only" checked={urgent} onChange={(e) => setUrgent(e.target.checked)} />
@@ -159,10 +152,10 @@ export default function Hero() {
                   aria-checked={pick === i}
                   onClick={() => setPick(i)}
                   className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
-                    pick === i ? 'text-navy' : 'bg-white/[.08] text-white/80 hover:bg-white/15 hover:text-white'
+                    pick === i ? 'text-white' : 'bg-sand text-navy/75 hover:bg-navy/10 hover:text-navy'
                   }`}
                 >
-                  {pick === i && <motion.span layoutId="hero-pick" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />}
+                  {pick === i && <motion.span layoutId="hero-pick" className="absolute inset-0 rounded-full bg-navy" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />}
                   <q.icon className={`relative h-4 w-4 ${pick === i ? 'text-brand' : ''}`} />
                   <span className="relative">{q.label}</span>
                 </button>
@@ -182,13 +175,13 @@ export default function Hero() {
                   <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                     <label className="relative flex-1">
                       <span className="sr-only">Your suburb</span>
-                      <MapPin className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45" />
+                      <MapPin className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/40" />
                       <input
                         id="hero-suburb"
                         value={suburb}
                         onChange={(e) => setSuburb(e.target.value)}
                         placeholder="Your suburb"
-                        className="w-full rounded-full border border-white/15 bg-navy-900/40 py-3.5 pl-11 pr-4 text-[15px] text-white outline-none placeholder:text-white/40 focus:border-brand focus:ring-4 focus:ring-brand/20"
+                        className="w-full rounded-full border border-navy/10 bg-sand py-3.5 pl-11 pr-4 text-[15px] text-navy outline-none placeholder:text-navy/40 focus:border-brand focus:ring-4 focus:ring-brand/20"
                       />
                     </label>
                     <button type="submit" className="btn-primary group !py-3.5">
@@ -200,14 +193,14 @@ export default function Hero() {
             </AnimatePresence>
           </motion.form>
 
-          <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/70">
+          <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-navy/65">
             <li className="flex items-center gap-2">
               <span className="flex">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-brand text-brand" />)}</span>
-              <span className="font-semibold text-white">{site.rating}</span> rated
+              <span className="font-semibold text-navy">{site.rating}</span> rated
             </li>
             <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand" /> AGWA member</li>
             <li className="flex items-center gap-2"><Award className="h-4 w-4 text-brand" /> NSW Government supplier</li>
-            <li className="hidden items-center gap-2 sm:flex"><Phone className="h-4 w-4 text-brand" /> <a href={site.phoneHref} className="font-semibold text-white hover:text-brand">{site.phone}</a></li>
+            <li className="hidden items-center gap-2 sm:flex"><Phone className="h-4 w-4 text-brand" /> <a href={site.phoneHref} className="font-semibold text-navy hover:text-brand">{site.phone}</a></li>
           </ul>
         </div>
 
@@ -220,7 +213,7 @@ export default function Hero() {
               return (
                 <motion.figure
                   key={s.src}
-                  className="absolute left-1/2 top-1/2 -ml-[175px] -mt-[235px] h-[470px] w-[340px] rounded-[2rem] bg-white/10 p-2.5 shadow-[0_40px_90px_-25px_rgba(0,0,0,.8)] ring-1 ring-white/25 backdrop-blur-md"
+                  className="absolute left-1/2 top-1/2 -ml-[175px] -mt-[235px] h-[470px] w-[340px] rounded-[2rem] bg-white p-2.5 shadow-[0_40px_90px_-30px_rgba(0,23,54,.45)] ring-1 ring-navy/10"
                   style={{ zIndex: 10 - pos }}
                   initial={false}
                   animate={{ x: pos * 44, y: pos * -20, rotate: pos * 5, scale: 1 - pos * 0.07, opacity: pos > 2 ? 0 : 1, filter: `brightness(${1 - pos * 0.15})` }}
@@ -249,32 +242,32 @@ export default function Hero() {
           </motion.div>
 
           {/* stack controls */}
-          <div className="absolute -bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/15 bg-navy-900/60 p-1.5 backdrop-blur">
-            <button onClick={() => setFront((f) => (f - 1 + stack.length) % stack.length)} className="grid h-8 w-8 place-items-center rounded-full text-white/80 transition-colors hover:bg-white hover:text-navy" aria-label="Previous project">
+          <div className="absolute -bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full border border-navy/10 bg-white p-1.5 shadow-card">
+            <button onClick={() => setFront((f) => (f - 1 + stack.length) % stack.length)} className="grid h-8 w-8 place-items-center rounded-full text-navy/70 transition-colors hover:bg-navy hover:text-white" aria-label="Previous project">
               <ChevronLeft className="h-4 w-4" />
             </button>
             <div className="flex gap-1.5">
               {stack.map((_, i) => (
-                <button key={i} onClick={() => setFront(i)} aria-label={`Show project ${i + 1}`} className={`h-1.5 rounded-full transition-all duration-500 ${i === front ? 'w-6 bg-brand' : 'w-1.5 bg-white/40 hover:bg-white/70'}`} />
+                <button key={i} onClick={() => setFront(i)} aria-label={`Show project ${i + 1}`} className={`h-1.5 rounded-full transition-all duration-500 ${i === front ? 'w-6 bg-brand' : 'w-1.5 bg-navy/25 hover:bg-navy/50'}`} />
               ))}
             </div>
-            <button onClick={() => setFront((f) => (f + 1) % stack.length)} className="grid h-8 w-8 place-items-center rounded-full text-white/80 transition-colors hover:bg-white hover:text-navy" aria-label="Next project">
+            <button onClick={() => setFront((f) => (f + 1) % stack.length)} className="grid h-8 w-8 place-items-center rounded-full text-navy/70 transition-colors hover:bg-navy hover:text-white" aria-label="Next project">
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 
-          <motion.div className="glass absolute -left-12 top-[42%] z-20 flex items-center gap-3 rounded-2xl px-4 py-3 text-white shadow-glass" animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
+          <motion.div className="absolute -left-12 top-[42%] z-20 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy shadow-[0_20px_40px_-15px_rgba(0,23,54,.35)] ring-1 ring-navy/5" animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand"><Clock className="h-5 w-5" /></span>
             <div>
               <p className="text-sm font-bold">Same-day response</p>
-              <p className="text-xs text-white/65">Emergency call-outs 24/7</p>
+              <p className="text-xs text-navy/55">Emergency call-outs 24/7</p>
             </div>
           </motion.div>
-          <motion.div className="glass absolute -right-4 top-2 z-20 flex items-center gap-3 rounded-2xl px-4 py-3 text-white shadow-glass" animate={reduce ? undefined : { y: [0, 10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}>
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-navy"><MapPin className="h-5 w-5" /></span>
+          <motion.div className="absolute -right-4 top-2 z-20 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy shadow-[0_20px_40px_-15px_rgba(0,23,54,.35)] ring-1 ring-navy/5" animate={reduce ? undefined : { y: [0, 10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}>
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-navy text-white"><MapPin className="h-5 w-5" /></span>
             <div>
               <p className="text-sm font-bold">{site.suburbsCount} suburbs</p>
-              <p className="text-xs text-white/65">Sydney &amp; Perth</p>
+              <p className="text-xs text-navy/55">Sydney &amp; Perth</p>
             </div>
           </motion.div>
         </div>

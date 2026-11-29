@@ -8,7 +8,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', light = 
   return (
     <Reveal className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       <span className={`eyebrow ${align === 'center' ? 'justify-center' : ''}`}>{eyebrow}</span>
-      <h2 className={`h-section mt-4 ${light ? '!text-white' : ''}`}>{title}</h2>
+      <h2 className={`h-section mt-4 [text-wrap:balance] ${light ? '!text-white' : ''}`}>{title}</h2>
       {intro && <p className={`mt-5 text-lg leading-relaxed ${light ? 'text-white/70' : 'text-navy/65'}`}>{intro}</p>}
     </Reveal>
   );

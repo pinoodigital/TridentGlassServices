@@ -55,7 +55,10 @@ export default function Home() {
             intro="Residential and commercial glazing — broken, foggy, scratched or outdated glass, repaired or replaced properly."
           />
           <Reveal>
-            <p className="text-sm font-semibold text-navy/50">{services.length} services · Homes &amp; businesses</p>
+            <div className="flex items-center gap-3 rounded-2xl border border-navy/10 bg-white px-5 py-4 shadow-card">
+              <span className="font-display text-4xl font-black text-brand">{services.length}</span>
+              <span className="text-sm font-semibold leading-tight text-navy/70">glass services<br />for homes &amp; businesses</span>
+            </div>
           </Reveal>
         </div>
         <div className="mt-10">

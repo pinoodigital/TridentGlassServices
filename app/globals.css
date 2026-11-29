@@ -12,10 +12,12 @@
 
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
-  .btn-primary { @apply btn bg-brand text-white shadow-[0_8px_24px_-8px_rgba(252,110,8,.65)] hover:bg-brand-600 hover:-translate-y-0.5; }
-  .btn-dark { @apply btn bg-navy text-white hover:bg-navy-700 hover:-translate-y-0.5; }
-  .btn-ghost { @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20; }
-  .btn-outline { @apply btn border border-navy/15 text-navy hover:border-navy/40 hover:bg-navy/5; }
+  .btn-primary { @apply btn relative isolate overflow-hidden bg-brand text-white shadow-[0_8px_24px_-8px_rgba(252,110,8,.65)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(252,110,8,.8)] active:translate-y-0; }
+  .btn-primary::before { content: ''; @apply absolute inset-0 -z-10 origin-left scale-x-0 bg-brand-600 transition-transform duration-300 ease-out; }
+  .btn-primary:hover::before { @apply scale-x-100; }
+  .btn-dark { @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-700 hover:shadow-[0_12px_28px_-12px_rgba(0,23,54,.7)] active:translate-y-0; }
+  .btn-ghost { @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/20 active:translate-y-0; }
+  .btn-outline { @apply btn border border-navy/15 text-navy hover:-translate-y-0.5 hover:border-navy hover:bg-navy hover:text-white; }
   .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand; }
   .eyebrow::before { content: ''; @apply h-px w-8 bg-brand; }
   .h-section { @apply font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-navy sm:text-4xl lg:text-5xl; }
@@ -51,3 +53,15 @@
 .leaflet-tooltip.tg-tip span { color: rgba(0,23,54,.55); font-size: 12px; }
 .leaflet-control-zoom a { width: 38px !important; height: 38px !important; line-height: 36px !important; color: #001736 !important; }
 .leaflet-bar { border: 0 !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 10px 30px -10px rgba(0,23,54,.4) !important; }
+
+/* Hover helpers */
+@layer components {
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: .35rem; height: 2px; border-radius: 2px; background: #FC6E08; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  @media (hover: hover) { .nav-link:hover::after { transform: scaleX(1); } }
+  .lift { @apply transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(0,23,54,.35)]; }
+  .glow-border { position: relative; }
+  .glow-border::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(135deg, #FC6E08, transparent 45%, transparent 60%, #FC6E08); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .35s; pointer-events: none; }
+  @media (hover: hover) { .glow-border:hover::before { opacity: 1; } }
+  .link-slide { @apply inline-flex items-center transition-all duration-200 hover:translate-x-1 hover:text-brand; }
+}

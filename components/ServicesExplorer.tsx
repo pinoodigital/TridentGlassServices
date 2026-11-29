@@ -45,7 +45,7 @@ export default function ServicesExplorer() {
                   onFocus={() => setActive(s.slug)}
                   onClick={() => setActive(s.slug)}
                   className={`group flex w-full items-center gap-4 rounded-2xl px-4 py-3.5 text-left transition-all lg:px-5 ${
-                    on ? 'bg-navy text-white shadow-card' : 'bg-white text-navy ring-1 ring-navy/10 hover:ring-navy/25 lg:bg-transparent lg:ring-0 lg:hover:bg-sand'
+                    on ? 'bg-navy text-white shadow-card' : 'bg-white text-navy ring-1 ring-navy/10 hover:ring-navy/25 lg:bg-transparent lg:ring-0 lg:hover:translate-x-1 lg:hover:bg-sand'
                   }`}
                 >
                   <span className={`hidden font-display text-sm font-bold tabular-nums lg:block ${on ? 'text-brand' : 'text-navy/30'}`}>{String(i + 1).padStart(2, '0')}</span>

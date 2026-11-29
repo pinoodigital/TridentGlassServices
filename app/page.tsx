@@ -67,8 +67,8 @@ export default function Home() {
       <section id="why-us" className="relative scroll-mt-20 overflow-hidden bg-sand py-20 sm:py-28">
         <div className="container grid items-center gap-14 lg:grid-cols-2">
           <Reveal className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-card">
-              <Image src="/projects/partition-8.jpg" alt="Frameless glass office partition by Trident Glass" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-card sm:aspect-[16/11] lg:aspect-[4/5]">
+              <Image src="/projects/partition-8.jpg" alt="Frameless glass office partition by Trident Glass" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
             </div>
             <div className="absolute -bottom-6 right-4 rounded-3xl bg-white p-6 shadow-card sm:-right-6">
@@ -85,8 +85,8 @@ export default function Home() {
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {reasons.map((r, i) => (
                 <Reveal key={r.title} delay={i * 0.06}>
-                  <div className="group h-full rounded-3xl bg-white p-6 shadow-card transition-transform duration-300 hover:-translate-y-1">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white"><r.icon className="h-6 w-6" /></span>
+                  <div className="glow-border lift group h-full rounded-3xl bg-white p-6 shadow-card">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand group-hover:text-white"><r.icon className="h-6 w-6" /></span>
                     <h3 className="mt-4 font-display text-lg font-bold text-navy">{r.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-navy/65">{r.text}</p>
                   </div>
@@ -105,8 +105,8 @@ export default function Home() {
             <div className="absolute left-[16%] right-[16%] top-8 hidden h-0.5 bg-gradient-to-r from-brand/0 via-brand/50 to-brand/0 md:block" aria-hidden />
             {steps.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.12}>
-                <li className="relative text-center">
-                  <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-navy text-white shadow-card">
+                <li className="group relative text-center">
+                  <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-navy text-white shadow-card transition-all duration-300 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-brand">
                     <s.icon className="h-7 w-7" />
                     <span className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-brand text-xs font-bold">{i + 1}</span>
                   </span>
@@ -141,7 +141,7 @@ export default function Home() {
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:col-span-7">
             {clients.map((c, i) => (
               <Reveal key={c} delay={i * 0.08}>
-                <div className="group relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl border border-navy/10 bg-sand font-display text-2xl font-black tracking-tight text-navy/50 transition-colors hover:text-navy sm:text-4xl">
+                <div className="lift group relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl border border-navy/10 bg-sand font-display text-2xl font-black tracking-tight text-navy/40 hover:border-brand/40 hover:bg-white hover:text-navy sm:text-4xl">
                   <span className="shine" />
                   {c}
                 </div>
@@ -167,8 +167,8 @@ export default function Home() {
             <SectionHeading eyebrow="Questions" title="Good to know." />
             <div className="mt-8 space-y-3">
               {faqs.map((f) => (
-                <details key={f.q} className="group rounded-2xl bg-white p-5 shadow-card [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold text-navy">
+                <details key={f.q} className="group rounded-2xl bg-white p-5 shadow-card ring-1 ring-transparent transition-all duration-300 hover:ring-brand/30 open:ring-brand/30 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold text-navy transition-colors group-hover:text-brand">
                     {f.q}
                     <ChevronDown className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-180" />
                   </summary>
@@ -182,8 +182,8 @@ export default function Home() {
                 { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
                 { icon: MapPin, label: 'Visit', value: site.address, href: site.mapHref },
               ].map((c) => (
-                <a key={c.label} href={c.href} target={c.icon === MapPin ? '_blank' : undefined} rel="noreferrer" className="group flex items-center gap-4 rounded-2xl border border-navy/10 p-4 transition-colors hover:border-brand/50 hover:bg-white">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-white group-hover:bg-brand"><c.icon className="h-5 w-5" /></span>
+                <a key={c.label} href={c.href} target={c.icon === MapPin ? '_blank' : undefined} rel="noreferrer" className="group flex items-center gap-4 rounded-2xl border border-navy/10 p-4 transition-all duration-300 hover:translate-x-1 hover:border-brand/50 hover:bg-white hover:shadow-card">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-brand"><c.icon className="h-5 w-5" /></span>
                   <span className="min-w-0"><span className="block text-xs font-semibold uppercase tracking-widest text-navy/45">{c.label}</span><span className="block break-words font-semibold text-navy">{c.value}</span></span>
                 </a>
               ))}

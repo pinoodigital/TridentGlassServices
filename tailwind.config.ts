@@ -26,6 +26,7 @@ const config: Config = {
       animation: { shine: 'shine 2.4s ease-in-out infinite', marquee: 'marquee 45s linear infinite' },
     },
   },
+  future: { hoverOnlyWhenSupported: true },
   plugins: [],
 };
 export default config;

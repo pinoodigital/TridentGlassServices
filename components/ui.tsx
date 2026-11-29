@@ -65,7 +65,7 @@ export function CtaBand() {
           <Image src="/projects/window-6.jpg" alt="" fill sizes="100vw" className="object-cover opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/60" />
           <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand/30 blur-3xl" />
-          <div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative flex flex-col items-start gap-8 xl:flex-row xl:items-center xl:justify-between">
             <div className="max-w-xl">
               <span className="eyebrow">Broken glass right now?</span>
               <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">
@@ -73,7 +73,7 @@ export function CtaBand() {
               </h2>
               <p className="mt-4 text-lg text-white/70">24/7 emergency call-outs and same-day response for homes and businesses across Sydney.</p>
             </div>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <div className="flex w-full shrink-0 flex-col gap-3 whitespace-nowrap sm:w-auto sm:flex-row">
               <a href={site.phoneHref} className="btn-primary !py-4 text-base">
                 <Phone className="h-5 w-5" /> {site.phone}
               </a>

@@ -44,12 +44,12 @@ export default function Footer() {
         </div>
 
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
-          <div className="col-span-2 sm:col-span-1">
+          <div>
             <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">Services</h3>
             <ul className="mt-5 grid gap-2.5 text-[15px]">
               {services.slice(0, 9).map((s) => (
                 <li key={s.slug}>
-                  <a href="#services" className="text-white/75 hover:text-brand">{s.name}</a>
+                  <a href="#services" className="link-slide text-white/75">{s.name}</a>
                 </li>
               ))}
               <li><a href="#services" className="font-semibold text-brand">All services →</a></li>
@@ -59,12 +59,12 @@ export default function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">Quick links</h3>
             <ul className="mt-5 grid gap-2.5 text-[15px]">
               {quickLinks.map((l) => (
-                <li key={l.label}><a href={l.href} className="text-white/75 hover:text-brand">{l.label}</a></li>
+                <li key={l.label}><a href={l.href} className="link-slide text-white/75">{l.label}</a></li>
               ))}
-              <li><a href="#areas" className="text-white/75 hover:text-brand">Service areas</a></li>
+              <li><a href="#areas" className="link-slide text-white/75">Service areas</a></li>
             </ul>
           </div>
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">Contact</h3>
             <ul className="mt-5 grid gap-4 text-[15px]">
               <li><a href={site.phoneHref} className="flex gap-3 text-white hover:text-brand"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{site.phone}<span className="text-white/45">24/7</span></a></li>

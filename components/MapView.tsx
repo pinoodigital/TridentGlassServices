@@ -98,7 +98,7 @@ export default function MapView({ locations, selected, onSelect }: Props) {
       }
       if (!selected && locations.length) {
         if (locations.length === 1) m.flyTo([locations[0].lat, locations[0].lng], 11, { duration: 1 });
-        else m.flyToBounds(lib.latLngBounds(locations.map((l) => [l.lat, l.lng] as [number, number])), { padding: [50, 50], duration: 1, maxZoom: 11 });
+        else m.flyToBounds(lib.latLngBounds(locations.map((l) => [l.lat, l.lng] as [number, number])), { padding: el.current && el.current.clientWidth < 500 ? [24, 24] : [50, 50], duration: 1, maxZoom: 11 });
       }
     };
     draw();

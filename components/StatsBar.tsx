@@ -35,7 +35,7 @@ export default function StatsBar() {
     <div className="container relative z-10 -mt-16">
       <div className="grid grid-cols-2 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_70px_-30px_rgba(0,23,54,.45)] ring-1 ring-navy/5 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <div key={s.label} className={`group flex items-center gap-4 p-5 sm:p-7 ${i % 2 ? 'border-l border-navy/5' : ''} ${i > 1 ? 'border-t border-navy/5 lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
+          <div key={s.label} className={`group flex items-center gap-4 p-5 transition-colors duration-300 hover:bg-sand sm:p-7 ${i % 2 ? 'border-l border-navy/5' : ''} ${i > 1 ? 'border-t border-navy/5 lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
             <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white sm:grid">
               <s.icon className="h-6 w-6" />
             </span>

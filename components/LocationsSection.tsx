@@ -86,13 +86,13 @@ export default function LocationsSection() {
                 <span className="h-px flex-1 bg-white/30" />
               </div>
 
-              <ul className="mt-4 grid max-h-[300px] grid-cols-2 gap-2 overflow-y-auto pr-1 [scrollbar-color:rgba(255,255,255,.5)_transparent] [scrollbar-width:thin] lg:max-h-[340px]">
+              <ul className="mt-4 grid max-h-[300px] grid-cols-1 gap-2 min-[380px]:grid-cols-2 overflow-y-auto pr-1 [scrollbar-color:rgba(255,255,255,.5)_transparent] [scrollbar-width:thin] lg:max-h-[340px]">
                 {shown.map((l) => (
                   <li key={l.name}>
                     <button
                       onClick={() => setSelected(l.name)}
-                      className={`flex w-full items-center gap-2 rounded-xl px-3.5 py-3 text-left text-[15px] font-semibold transition-all ${
-                        selected === l.name ? 'bg-white text-brand shadow-lg' : 'bg-white/15 hover:bg-white/25'
+                      className={`flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-all duration-200 sm:px-3.5 sm:text-[15px] ${
+                        selected === l.name ? 'bg-white text-brand shadow-lg' : 'bg-white/15 hover:-translate-y-0.5 hover:bg-white/25 hover:shadow-md'
                       }`}
                     >
                       <MapPin className="h-4 w-4 shrink-0 opacity-80" />

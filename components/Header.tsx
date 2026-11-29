@@ -73,7 +73,7 @@ export default function Header() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
+                  className={`nav-link rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
                     overHero ? 'text-white/85 hover:bg-white/10 hover:text-white' : 'text-navy/75 hover:bg-navy/5 hover:text-navy'
                   } ${active ? (overHero ? 'bg-white/15 text-white' : 'bg-navy/5 text-navy') : ''}`}
                 >
@@ -108,7 +108,7 @@ export default function Header() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[60] lg:hidden ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
+      <div className={`fixed inset-0 z-[60] overflow-hidden lg:hidden ${open ? '' : 'pointer-events-none invisible'}`} aria-hidden={!open}>
         <div className={`absolute inset-0 bg-navy-900/60 backdrop-blur-sm transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`} onClick={() => setOpen(false)} />
         <div
           className={`absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white p-6 shadow-2xl transition-transform duration-300 ${

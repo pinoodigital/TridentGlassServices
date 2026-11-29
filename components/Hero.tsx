@@ -101,8 +101,8 @@ export default function Hero() {
             Sydney&apos;s premier glazier · On call 24/7
           </motion.span>
 
-          <h1 className="mt-7 font-display text-[2.6rem] font-black leading-[1.02] tracking-tight text-white sm:text-6xl xl:text-[4.6rem]">
-            Expert glaziers for
+          <h1 className="mt-7 font-display text-[2.15rem] font-black leading-[1.04] tracking-tight text-white min-[400px]:text-[2.6rem] sm:text-6xl xl:text-[4.6rem]">
+            Expert glaziers&nbsp;for
             <span className="relative mt-1 block h-[1.12em] overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span

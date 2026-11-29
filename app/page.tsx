@@ -1,11 +1,12 @@
 import Image from 'next/image';
-import { ArrowRight, Award, Building2, ChevronDown, Clock, Gem, Mail, MapPin, Phone, ShieldCheck, Tag } from 'lucide-react';
+import { ArrowRight, Award, Building2, ChevronDown, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import Hero from '@/components/Hero';
 import StatsBar from '@/components/StatsBar';
 import ServicesExplorer from '@/components/ServicesExplorer';
 import LocationsSection from '@/components/LocationsSection';
 import Newsletter from '@/components/Newsletter';
 import HowItWorks from '@/components/HowItWorks';
+import WhyTrident from '@/components/WhyTrident';
 import Reveal from '@/components/Reveal';
 import ProjectGallery from '@/components/ProjectGallery';
 import QuoteForm from '@/components/QuoteForm';
@@ -28,12 +29,6 @@ function Marquee() {
   );
 }
 
-const reasons = [
-  { icon: Clock, title: '24/7 fast response', text: 'Emergency call-outs day or night, with same-day response to make broken glass safe.' },
-  { icon: Gem, title: 'Premium materials', text: 'Quality glass and hardware chosen to suit the job — built to last.' },
-  { icon: Tag, title: 'Free, clear quotes', text: 'Upfront, no-obligation pricing. Seniors discounts available.' },
-  { icon: ShieldCheck, title: 'Accredited & trusted', text: `AGWA member #${site.agwa} and an NSW Government supplier.` },
-];
 
 
 export default function Home() {
@@ -64,36 +59,7 @@ export default function Home() {
 
       {/* Why us */}
       <section id="why-us" className="relative scroll-mt-20 overflow-hidden bg-sand py-20 sm:py-28">
-        <div className="container grid items-center gap-14 lg:grid-cols-2">
-          <Reveal className="relative">
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-card sm:aspect-[16/11] lg:aspect-[4/5]">
-              <Image src="/projects/partition-8.jpg" alt="Frameless glass office partition by Trident Glass" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
-            </div>
-            <div className="absolute -bottom-6 right-4 rounded-3xl bg-white p-6 shadow-card sm:-right-6">
-              <p className="font-display text-5xl font-black text-navy">{site.years}</p>
-              <p className="mt-1 text-sm font-medium text-navy/60">years glazing Sydney<br />homes &amp; businesses</p>
-            </div>
-            <div className="absolute -left-3 top-8 flex items-center gap-3 rounded-2xl bg-navy px-4 py-3 text-white shadow-card sm:-left-6">
-              <Award className="h-6 w-6 text-brand" />
-              <div><p className="text-sm font-bold">AGWA Member</p><p className="text-xs text-white/60">#{site.agwa}</p></div>
-            </div>
-          </Reveal>
-          <div>
-            <SectionHeading eyebrow="Why Trident" title={<>Glass experts <span className="text-brand">you can trust.</span></>} intro="Property managers, businesses and homeowners across Sydney call us because we turn up fast and do the job right." />
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              {reasons.map((r, i) => (
-                <Reveal key={r.title} delay={i * 0.06}>
-                  <div className="glow-border lift group h-full rounded-3xl bg-white p-6 shadow-card">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand group-hover:text-white"><r.icon className="h-6 w-6" /></span>
-                    <h3 className="mt-4 font-display text-lg font-bold text-navy">{r.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-navy/65">{r.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
+        <WhyTrident />
 
         <HowItWorks />
       </section>

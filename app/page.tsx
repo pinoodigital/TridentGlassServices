@@ -99,17 +99,18 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="container scroll-mt-20 py-20 sm:py-28">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow="Recent work" title={<>Real jobs. <span className="text-brand">Real results.</span></>} intro="Recent glazing work by our team around Sydney. Tap a photo to see it full size." />
+      <section id="projects" className="relative scroll-mt-20 overflow-hidden bg-navy-900 py-20 sm:py-28">
+        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-brand/15 blur-[120px]" />
+        <div className="container relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading light eyebrow="Recent work" title={<>Real jobs. <span className="text-brand">Real results.</span></>} intro="Recent glazing work by our team around Sydney. Tap a photo to see it full size." />
           <Reveal>
-            <div className="flex items-center gap-3 rounded-2xl border border-navy/10 bg-white px-5 py-4 shadow-card">
+            <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 backdrop-blur">
               <span className="font-display text-4xl font-black text-brand">{projects.length}</span>
-              <span className="text-sm font-semibold leading-tight text-navy/70">recent projects<br />across Sydney</span>
+              <span className="text-sm font-semibold leading-tight text-white/70">recent projects<br />across Sydney</span>
             </div>
           </Reveal>
         </div>
-        <div className="mt-10">
+        <div className="relative mt-10">
           <ProjectGallery items={projects} />
         </div>
       </section>

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, Phone, Snowflake, X, Zap } from 'lucide-react';
 import { holiday, nav, services, site } from '@/lib/site';
+import ServicesMegaMenu from './ServicesMegaMenu';
 
 export default function Header() {
   const pathname = usePathname();
@@ -65,17 +66,8 @@ export default function Header() {
                   <Link href={item.href} className={cls} aria-haspopup="true">
                     {item.label} <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover/dd:rotate-180" />
                   </Link>
-                  <div className="invisible absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:opacity-100">
-                    <div className="grid grid-cols-2 gap-1 rounded-3xl border border-navy/10 bg-white p-3 shadow-[0_30px_60px_-20px_rgba(0,23,54,.35)]">
-                      {services.map((sv) => (
-                        <Link key={sv.slug} href="/#services" className="rounded-xl px-3 py-2 text-sm font-medium text-navy/75 transition-colors hover:bg-sand hover:text-brand">
-                          {sv.name}
-                        </Link>
-                      ))}
-                      <Link href="/#quote" className="col-span-2 mt-1 rounded-xl bg-navy px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-brand">
-                        Not sure? Get a free quote →
-                      </Link>
-                    </div>
+                  <div className="invisible absolute left-1/2 top-full z-50 -translate-x-[38%] translate-y-2 pt-3 opacity-0 transition-all duration-300 ease-out group-hover/dd:visible group-hover/dd:translate-y-0 group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:translate-y-0 group-focus-within/dd:opacity-100">
+                    <ServicesMegaMenu />
                   </div>
                 </div>
               );

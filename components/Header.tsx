@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, Phone, Snowflake, X, Zap } from 'lucide-react';
 import { holiday, nav, services, site } from '@/lib/site';
 import ServicesMegaMenu from './ServicesMegaMenu';
+import MobileMenu from './MobileMenu';
 
 export default function Header() {
   const pathname = usePathname();
@@ -98,56 +99,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[60] overflow-hidden xl:hidden ${open ? '' : 'pointer-events-none invisible'}`} aria-hidden={!open}>
-        <div className={`absolute inset-0 bg-navy-900/60 backdrop-blur-sm transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`} onClick={() => setOpen(false)} />
-        <div
-          className={`absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white p-6 shadow-2xl transition-transform duration-300 ${
-            open ? 'translate-x-0' : 'translate-x-full'
-          }`}
-          role="dialog"
-          aria-label="Menu"
-        >
-          <div className="flex items-center justify-between">
-            <div className="relative h-9 w-[132px]">
-              <Image src="/logo.png" alt="Trident Glass Services" fill className="object-contain object-left" sizes="132px" />
-            </div>
-            <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full text-navy hover:bg-navy/5" aria-label="Close menu">
-              <X className="h-6 w-6" />
-            </button>
-          </div>
-          <nav className="mt-6 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain" aria-label="Mobile">
-            {nav.map((item) =>
-              item.dropdown ? (
-                <details key={item.href} className="group border-b border-navy/5 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer items-center justify-between py-3.5 font-display text-xl font-bold text-navy">
-                    {item.label} <ChevronDown className="h-5 w-5 text-brand transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="grid grid-cols-2 gap-1 pb-3">
-                    {services.map((sv) => (
-                      <Link key={sv.slug} href="/#services" onClick={() => setOpen(false)} className="rounded-lg px-2 py-1.5 text-sm text-navy/70 hover:bg-sand hover:text-brand">
-                        {sv.name}
-                      </Link>
-                    ))}
-                  </div>
-                </details>
-              ) : (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-navy/5 py-3.5 font-display text-xl font-bold text-navy">
-                  {item.label}
-                </Link>
-              ),
-            )}
-          </nav>
-          <div className="mt-auto space-y-3 pt-4">
-            <a href={site.phoneHref} className="btn-dark w-full">
-              <Phone className="h-4 w-4" /> Call {site.phone}
-            </a>
-            <a href="/#quote" onClick={() => setOpen(false)} className="btn-primary w-full">
-              Get a free quote
-            </a>
-          </div>
-        </div>
-      </div>
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </>
   );
 }

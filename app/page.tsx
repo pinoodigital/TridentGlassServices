@@ -104,7 +104,7 @@ export default function Home() {
             <Reveal className="col-span-3">
               <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-3xl bg-navy px-6 py-5 text-sm text-white/75">
                 <span className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-brand" /> AGWA Member #{site.agwa}</span>
-                <span className="flex items-center gap-2"><Award className="h-5 w-5 text-brand" /> NSW Government Supplier</span>
+                <a href={site.nswSupplierUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 underline-offset-4 transition-colors hover:text-white hover:underline"><Award className="h-5 w-5 text-brand" /> NSW Government Supplier</a>
                 <span className="flex items-center gap-2"><Clock className="h-5 w-5 text-brand" /> 24/7 emergency response</span>
               </div>
             </Reveal>

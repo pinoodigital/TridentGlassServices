@@ -9,6 +9,7 @@ export const site = {
   mapHref: 'https://maps.google.com/?q=Unit+7,+3+Tollis+Place,+Seven+Hills+NSW+2147',
   abn: '73 652 767 845',
   agwa: '35383',
+  nswSupplierUrl: 'https://buy.nsw.gov.au/supplier/profile/137158',
   years: '14+',
   rating: '5.0',
   suburbsCount: 38,

@@ -144,14 +144,17 @@ export default function WhyTrident() {
         </div>
 
         {/* floating chip */}
-        <motion.div
-          className="absolute -right-2 top-10 hidden items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-15px_rgba(0,23,54,.35)] sm:-right-6 sm:flex"
+        <motion.a
+          href={site.nswSupplierUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute -right-2 top-10 hidden items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-15px_rgba(0,23,54,.35)] ring-brand/0 transition-shadow hover:ring-2 hover:ring-brand/60 sm:-right-6 sm:flex"
           animate={reduce ? undefined : { y: [0, -8, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         >
           <Award className="h-5 w-5 text-brand" />
           <span className="text-sm font-bold text-navy">NSW Gov. supplier</span>
-        </motion.div>
+        </motion.a>
       </div>
     </div>
   );

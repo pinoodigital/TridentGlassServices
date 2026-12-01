@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
           <div className="mt-8 flex flex-wrap gap-2 text-xs text-white/60">
             <span className="rounded-full border border-white/15 px-3 py-1.5">AGWA Member #{site.agwa}</span>
-            <span className="rounded-full border border-white/15 px-3 py-1.5">NSW Government Supplier</span>
+            <a href={site.nswSupplierUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3 py-1.5 transition-colors hover:border-brand hover:text-white">NSW Government Supplier ↗</a>
             <span className="rounded-full border border-white/15 px-3 py-1.5">ABN {site.abn}</span>
           </div>
         </div>

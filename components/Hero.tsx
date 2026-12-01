@@ -199,7 +199,7 @@ export default function Hero() {
               <span className="font-semibold text-navy">{site.rating}</span> rated
             </li>
             <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand" /> AGWA member</li>
-            <li className="flex items-center gap-2"><Award className="h-4 w-4 text-brand" /> NSW Government supplier</li>
+            <li><a href={site.nswSupplierUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 underline-offset-4 transition-colors hover:text-brand hover:underline"><Award className="h-4 w-4 text-brand" /> NSW Government supplier</a></li>
             <li className="hidden items-center gap-2 sm:flex"><Phone className="h-4 w-4 text-brand" /> <a href={site.phoneHref} className="font-semibold text-navy hover:text-brand">{site.phone}</a></li>
           </ul>
         </div>

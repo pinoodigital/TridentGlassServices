@@ -119,6 +119,60 @@ function SceneQuote() {
   );
 }
 
+/* ---------- glazier character ---------- */
+const SKIN = '#F2C9A0';
+function Glazier() {
+  // drawn facing left; feet at y=240 in local space
+  return (
+    <motion.g
+      initial={{ x: 170 }}
+      animate={{ x: 0 }}
+      transition={{ duration: 1, ease }}
+    >
+      {/* walk bob */}
+      <motion.g animate={{ y: [0, -4, 0, -4, 0, -4, 0] }} transition={{ duration: 1, ease: 'easeInOut' }}>
+        {/* shadow */}
+        <ellipse cx="32" cy="241" rx="26" ry="4" fill="#000" opacity="0.25" />
+        {/* legs */}
+        <motion.rect x="18" y="180" width="12" height="56" rx="5" fill="#3B5B8A" animate={{ rotate: [0, 10, -10, 10, -10, 0] }} transition={{ duration: 1 }} style={{ originX: 0.5, originY: 0 }} />
+        <motion.rect x="34" y="180" width="12" height="56" rx="5" fill="#33527D" animate={{ rotate: [0, -10, 10, -10, 10, 0] }} transition={{ duration: 1 }} style={{ originX: 0.5, originY: 0 }} />
+        <rect x="13" y="232" width="20" height="9" rx="4" fill="#0B1B33" />
+        <rect x="31" y="232" width="20" height="9" rx="4" fill="#0B1B33" />
+        {/* back arm */}
+        <rect x="40" y="126" width="11" height="44" rx="5.5" fill="#E35F00" />
+        {/* body: hi-vis */}
+        <rect x="12" y="118" width="40" height="68" rx="12" fill={OR} />
+        <rect x="12" y="150" width="40" height="5" fill="#FFE3C8" />
+        <rect x="12" y="162" width="40" height="5" fill="#FFE3C8" />
+        <rect x="23" y="118" width="5" height="32" fill="#FFE3C8" opacity="0.9" />
+        <rect x="12" y="180" width="40" height="7" rx="2" fill="#1F3A63" />
+        {/* head */}
+        <rect x="27" y="108" width="10" height="12" rx="3" fill={SKIN} />
+        <circle cx="32" cy="98" r="15" fill={SKIN} />
+        <circle cx="25" cy="100" r="1.8" fill={NAVY} />
+        <path d="M21 106 q4 3 8 0" fill="none" stroke={NAVY} strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="21" cy="103" r="2.4" fill="#F59E8B" opacity="0.6" />
+        {/* hard hat */}
+        <path d="M16 95 A16 16 0 0 1 48 95 Z" fill="#FFD23F" />
+        <rect x="11" y="93" width="40" height="5" rx="2.5" fill="#F2B705" />
+        <rect x="30" y="80" width="4" height="14" rx="2" fill="#F2B705" />
+        {/* front arm: reaches to the window, then waves */}
+        <motion.g
+          animate={{ rotate: [0, 0, -14, -14, 0, 48, 26, 48, 26, 48] }}
+          transition={{ duration: 4.2, times: [0, 0.22, 0.32, 0.5, 0.58, 0.68, 0.76, 0.84, 0.92, 1], ease: 'easeInOut' }}
+          style={{ originX: 0.95, originY: 0.5 }}
+        >
+          <rect x="-16" y="122" width="38" height="11" rx="5.5" fill={OR} />
+          <circle cx="-17" cy="127.5" r="6.5" fill={SKIN} />
+          {/* suction lifter */}
+          <rect x="-30" y="124" width="10" height="7" rx="2" fill="#B9C6D6" />
+          <circle cx="-31" cy="127.5" r="5" fill="#8CA0B8" />
+        </motion.g>
+      </motion.g>
+    </motion.g>
+  );
+}
+
 /* ---------- scene 3: fixed ---------- */
 function SceneFixed() {
   return (
@@ -133,48 +187,75 @@ function SceneFixed() {
         </defs>
         <rect x="128" y="56" width="66" height="148" fill="url(#glass)" opacity="0.9" />
         <g clipPath="url(#pane-l)">
-          {/* old cracked pane slides out */}
-          <motion.g initial={{ y: 0 }} animate={{ y: 170 }} transition={{ delay: 0.5, duration: 0.7, ease: [0.76, 0, 0.24, 1] }}>
+          <motion.g initial={{ y: 0 }} animate={{ y: 170 }} transition={{ delay: 1.1, duration: 0.6, ease: [0.76, 0, 0.24, 1] }}>
             <rect x="56" y="56" width="66" height="148" fill="#16365F" />
             <path d="M74 95 L86 112 L79 128 L94 140 L85 160" fill="none" stroke="#9CC3E8" strokeWidth="2" strokeLinecap="round" />
           </motion.g>
-          {/* new pane drops in */}
-          <motion.g initial={{ y: -170 }} animate={{ y: 0 }} transition={{ delay: 1.3, duration: 0.8, ease }}>
+          <motion.g initial={{ y: -170 }} animate={{ y: 0 }} transition={{ delay: 1.6, duration: 0.7, ease }}>
             <rect x="56" y="56" width="66" height="148" fill="url(#glass)" />
           </motion.g>
-          {/* shine */}
-          <motion.rect x="40" y="40" width="22" height="200" fill="#fff" opacity="0.55" transform="skewX(-18)" initial={{ x: -40 }} animate={{ x: 200 }} transition={{ delay: 2.2, duration: 0.8, ease: 'easeInOut' }} />
+          <motion.rect x="40" y="40" width="22" height="200" fill="#fff" opacity="0.55" transform="skewX(-18)" initial={{ x: -40 }} animate={{ x: 200 }} transition={{ delay: 2.4, duration: 0.8, ease: 'easeInOut' }} />
         </g>
       </WindowFrame>
-      {/* sparkles */}
+      <g transform="translate(232 0)">
+        <Glazier />
+      </g>
       {[
         [64, 44, 0],
-        [210, 70, 0.15],
-        [196, 214, 0.3],
+        [210, 64, 0.15],
+        [52, 214, 0.3],
       ].map(([x, y, d], i) => (
         <motion.path
           key={i}
-          d={`M${x} ${(y as number) - 9} L${(x as number) + 3} ${(y as number) - 3} L${(x as number) + 9} ${y} L${(x as number) + 3} ${(y as number) + 3} L${x} ${(y as number) + 9} L${(x as number) - 3} ${(y as number) + 3} L${(x as number) - 9} ${y} L${(x as number) - 3} ${(y as number) - 3}Z`}
+          d={`M${x} ${y - 9} L${x + 3} ${y - 3} L${x + 9} ${y} L${x + 3} ${y + 3} L${x} ${y + 9} L${x - 3} ${y + 3} L${x - 9} ${y} L${x - 3} ${y - 3}Z`}
           fill={OR}
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: [0, 1.2, 1], opacity: [0, 1, 1] }}
-          transition={{ delay: 2.6 + (d as number), duration: 0.5 }}
-          style={{ transformOrigin: `${x}px ${y}px` }}
+          transition={{ delay: 2.8 + d, duration: 0.5 }}
+          style={{ originX: 0.5, originY: 0.5 }}
         />
       ))}
-      {/* done badge */}
-      <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 3, type: 'spring', stiffness: 300, damping: 15 }} style={{ transformOrigin: '305px 130px' }}>
-        <circle cx="305" cy="118" r="46" fill={OR} />
-        <circle cx="305" cy="118" r="46" fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="6" />
-        <path d="M285 118 l13 13 l24 -26" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="262" y="176" width="86" height="30" rx="15" fill="#fff" />
-        <text x="305" y="196" textAnchor="middle" fill={NAVY} fontSize="13" fontWeight="800" fontFamily="inherit">All done!</text>
+      {/* speech bubble */}
+      <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 3, type: 'spring', stiffness: 320, damping: 16 }} style={{ originX: 0.2, originY: 1 }}>
+        <rect x="290" y="40" width="96" height="36" rx="18" fill="#fff" />
+        <path d="M300 74 l-6 12 l16 -10 Z" fill="#fff" />
+        <circle cx="306" cy="58" r="8" fill={OR} />
+        <path d="M302 58 l3 3 l5 -6" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="320" y="63" fill={NAVY} fontSize="13" fontWeight="800" fontFamily="inherit">All done!</text>
       </motion.g>
     </motion.g>
   );
 }
 
-const scenes = [SceneSend, SceneQuote, SceneFixed];
+/* ---------- scene 4: logo ---------- */
+function SceneLogo() {
+  return (
+    <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+      {[0, 0.25, 0.5].map((d) => (
+        <motion.circle key={d} cx="200" cy="112" r="60" fill="none" stroke={OR} strokeWidth="2" initial={{ scale: 0.3, opacity: 0.8 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ delay: 0.2 + d, duration: 1.6, ease: 'easeOut' }} style={{ originX: 0.5, originY: 0.5 }} />
+      ))}
+      <motion.circle cx="200" cy="112" r="80" fill={OR} opacity="0.08" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, duration: 0.8, ease }} style={{ originX: 0.5, originY: 0.5 }} />
+      <defs>
+        <clipPath id="logo-reveal">
+          <motion.rect x="80" y="70" height="90" initial={{ width: 0 }} animate={{ width: 240 }} transition={{ delay: 0.5, duration: 0.9, ease: [0.76, 0, 0.24, 1] }} />
+        </clipPath>
+      </defs>
+      <motion.g initial={{ scale: 0.9 }} animate={{ scale: 1 }} transition={{ delay: 0.5, duration: 1.2, ease }} style={{ originX: 0.5, originY: 0.5 }}>
+        <image href="/logo-white.png" x="80" y="76" width="240" height="71" clipPath="url(#logo-reveal)" />
+      </motion.g>
+      <motion.rect x="80" y="76" width="4" height="71" fill={OR} initial={{ x: 0, opacity: 1 }} animate={{ x: 240, opacity: [1, 1, 0] }} transition={{ delay: 0.5, duration: 0.9, ease: [0.76, 0, 0.24, 1] }} />
+      <motion.text x="200" y="186" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="800" fontFamily="inherit" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 0.5 }}>
+        Glass experts you can trust.
+      </motion.text>
+      <motion.g initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.9, duration: 0.5 }}>
+        <rect x="138" y="200" width="124" height="30" rx="15" fill={OR} />
+        <text x="200" y="220" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800" fontFamily="inherit">{'02 8605 3794'}</text>
+      </motion.g>
+    </motion.g>
+  );
+}
+
+const scenes = [SceneSend, SceneQuote, SceneFixed, SceneLogo];
 
 export default function HowItWorks() {
   const reduce = useReducedMotion();
@@ -192,7 +273,7 @@ export default function HowItWorks() {
   useEffect(() => {
     if (!running) return;
     const t = setTimeout(() => {
-      setStep((s) => (s + 1) % steps.length);
+      setStep((s) => (s + 1) % scenes.length);
       setCycle((c) => c + 1);
     }, SCENE_MS);
     return () => clearTimeout(t);
@@ -213,7 +294,7 @@ export default function HowItWorks() {
             <div className="relative h-full min-h-[260px] overflow-hidden bg-gradient-to-br from-[#0A2244] to-navy-900 sm:min-h-[320px]">
               <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
               <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-brand/25 blur-[90px]" />
-              <svg viewBox="0 0 400 260" className="relative mx-auto block h-full w-full max-w-[620px] p-4 font-display" role="img" aria-label={`Animation: ${steps[step].title}`}>
+              <svg viewBox="0 0 400 260" className="relative mx-auto block h-full w-full max-w-[620px] p-4 font-display" role="img" aria-label={`Animation: ${step < steps.length ? steps[step].title : "Trident Glass Services"}`}>
                 <AnimatePresence mode="wait">
                   {(started || reduce) && <Scene key={`${step}-${cycle}`} />}
                 </AnimatePresence>
@@ -222,7 +303,7 @@ export default function HowItWorks() {
               <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
                 <AnimatePresence mode="wait">
                   <motion.span key={step} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -6, opacity: 0 }} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur">
-                    Step {step + 1} · {steps[step].title}
+                    {step < steps.length ? `Step ${step + 1} · ${steps[step].title}` : "Trident Glass Services"}
                   </motion.span>
                 </AnimatePresence>
                 {!reduce && (

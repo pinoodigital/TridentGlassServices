@@ -13,6 +13,7 @@ const SCENE_MS = 4800;
 const OR = '#FC6E08';
 const NAVY = '#001736';
 const ease = [0.22, 1, 0.36, 1] as const;
+const SKIN = '#F2C9A0';
 
 /* ---------- shared bits ---------- */
 function WindowFrame({ children }: { children?: React.ReactNode }) {
@@ -40,41 +41,97 @@ const Crack = ({ d = 0 }: { d?: number }) => (
   />
 );
 
-/* ---------- scene 1: photo sent ---------- */
+/* ---------- customer character ---------- */
+function Customer() {
+  const PJ = '#8FB6E0';
+  return (
+    <motion.g initial={{ x: 120, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.7, duration: 0.7, ease }}>
+      <ellipse cx="32" cy="241" rx="24" ry="4" fill="#000" opacity="0.25" />
+      {/* legs + slippers */}
+      <rect x="19" y="180" width="12" height="56" rx="5" fill="#A9C8E8" />
+      <rect x="34" y="180" width="12" height="56" rx="5" fill="#9DBFE3" />
+      <rect x="14" y="233" width="19" height="8" rx="4" fill="#E9EEF5" />
+      <rect x="32" y="233" width="19" height="8" rx="4" fill="#E9EEF5" />
+      {/* back arm */}
+      <rect x="41" y="126" width="11" height="44" rx="5.5" fill="#7FA8D6" />
+      {/* pyjama top */}
+      <rect x="12" y="118" width="40" height="68" rx="12" fill={PJ} />
+      {[130, 146, 162].map((y) => <rect key={y} x="12" y={y} width="40" height="3" fill="#B8D2EE" />)}
+      <circle cx="32" cy="132" r="1.8" fill="#fff" />
+      <circle cx="32" cy="146" r="1.8" fill="#fff" />
+      {/* head */}
+      <rect x="27" y="108" width="10" height="12" rx="3" fill={SKIN} />
+      <circle cx="32" cy="98" r="15" fill={SKIN} />
+      <path d="M17 96 Q18 80 33 81 Q47 81 47 95 Q42 88 33 89 Q24 88 17 96Z" fill="#2B2B33" />
+      <circle cx="25" cy="100" r="1.8" fill={NAVY} />
+      {/* worried brow + mouth */}
+      <path d="M21 94 l6 -2" stroke={NAVY} strokeWidth="1.6" strokeLinecap="round" />
+      <motion.path d="M22 108 q3 -2.5 6 0" fill="none" stroke={NAVY} strokeWidth="1.6" strokeLinecap="round" animate={{ d: ['M22 108 q3 -2.5 6 0', 'M22 108 q3 -2.5 6 0', 'M22 107 q3 2.5 6 0'] }} transition={{ duration: 4, times: [0, 0.8, 0.88] }} />
+      {/* front arm: phone to ear */}
+      <motion.g initial={{ rotate: 0, scaleY: 1 }} animate={{ rotate: 168, scaleY: 0.6 }} transition={{ delay: 1.6, duration: 0.6, ease }} style={{ originX: 0.5, originY: 0 }}>
+        <rect x="12" y="126" width="11" height="42" rx="5.5" fill="#7FA8D6" />
+        <circle cx="17.5" cy="168" r="6" fill={SKIN} />
+        <rect x="11" y="164" width="10" height="17" rx="2.5" fill={NAVY} />
+        <rect x="12.5" y="166" width="7" height="11" rx="1" fill={OR} />
+      </motion.g>
+    </motion.g>
+  );
+}
+
+/* ---------- scene 1: night emergency call ---------- */
 function SceneSend() {
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-      <WindowFrame>
-        <rect x="56" y="56" width="66" height="148" fill="#16365F" />
-        <rect x="128" y="56" width="66" height="148" fill="#16365F" />
-        <Crack d={0.1} />
-      </WindowFrame>
-      {/* phone */}
-      <motion.g initial={{ x: 120, y: 40, rotate: 12, opacity: 0 }} animate={{ x: 0, y: 0, rotate: -6, opacity: 1 }} transition={{ delay: 0.5, duration: 0.7, ease }} style={{ transformOrigin: '235px 150px' }}>
-        <rect x="190" y="80" width="90" height="160" rx="16" fill="#fff" />
-        <rect x="197" y="94" width="76" height="118" rx="6" fill="#0A2244" />
-        <rect x="203" y="100" width="64" height="106" rx="3" fill="#16365F" />
-        <path d="M222 130 L232 142 L226 152 L238 160" fill="none" stroke="#9CC3E8" strokeWidth="1.6" strokeLinecap="round" />
-        {/* focus corners */}
-        <motion.g stroke={OR} strokeWidth="2.5" fill="none" strokeLinecap="round" initial={{ opacity: 0, scale: 1.3 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2, duration: 0.4 }} style={{ transformOrigin: '235px 152px' }}>
-          <path d="M210 118 v-8 h8 M252 110 h8 v8 M260 186 v8 h-8 M218 194 h-8 v-8" />
-        </motion.g>
-        <circle cx="235" cy="226" r="7" fill={OR} />
-        <rect x="222" y="86" width="26" height="4" rx="2" fill="#D9E2EE" />
+      <defs>
+        <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2A1F4F" />
+          <stop offset="1" stopColor="#4A3B6E" />
+        </linearGradient>
+      </defs>
+      {/* window with night sky + shake on impact */}
+      <motion.g animate={{ x: [0, 0, -4, 4, -3, 2, 0] }} transition={{ duration: 0.9, times: [0, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75] }}>
+        <WindowFrame>
+          <rect x="56" y="56" width="66" height="148" fill="url(#night)" />
+          <rect x="128" y="56" width="66" height="148" fill="url(#night)" />
+          <circle cx="160" cy="92" r="16" fill="#F4F1E6" />
+          <circle cx="154" cy="88" r="3" fill="#DCD6C2" />
+          <circle cx="165" cy="98" r="2.2" fill="#DCD6C2" />
+          {[[70, 72], [100, 66], [84, 150], [140, 140], [182, 160], [110, 120]].map(([x, y], i) => (
+            <motion.circle key={i} cx={x} cy={y} r="1.3" fill="#fff" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.25 }} />
+          ))}
+          {/* city silhouette */}
+          <path d="M56 204 v-22 h10 v-10 h12 v16 h8 v-24 h14 v30 h10 v-12 h12 v22 Z M128 204 v-18 h12 v-14 h10 v20 h14 v-26 h12 v18 h8 v20 Z" fill="#1B1538" />
+          <Crack d={0.25} />
+        </WindowFrame>
       </motion.g>
-      {/* flash */}
-      <motion.rect x="0" y="0" width="400" height="260" fill="#fff" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.85, 0] }} transition={{ delay: 1.7, duration: 0.45, times: [0, 0.2, 1] }} />
-      {/* photo flies */}
-      <motion.g initial={{ x: 0, y: 0, scale: 1, opacity: 0 }} animate={{ x: [0, 0, 105], y: [0, 0, -95], scale: [1, 1, 0.55], opacity: [0, 1, 1] }} transition={{ delay: 2.2, duration: 1.1, times: [0, 0.15, 1], ease }} style={{ transformOrigin: '235px 152px' }}>
-        <rect x="203" y="100" width="64" height="106" rx="6" fill="#fff" />
-        <rect x="208" y="105" width="54" height="80" rx="3" fill="#16365F" />
-        <path d="M222 125 L232 137 L226 147 L238 155" fill="none" stroke="#9CC3E8" strokeWidth="1.6" strokeLinecap="round" />
+      {/* impact burst */}
+      <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: [0, 1.3, 1], opacity: [0, 1, 0] }} transition={{ delay: 0.25, duration: 0.7 }} style={{ originX: 0.5, originY: 0.5 }}>
+        <path d="M105 112 l-14 -10 M105 112 l16 -12 M105 112 l-16 8 M105 112 l12 14" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
       </motion.g>
-      {/* sent bubble */}
-      <motion.g initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 3.2, type: 'spring', stiffness: 300, damping: 18 }} style={{ transformOrigin: '345px 112px' }}>
-        <rect x="300" y="95" width="88" height="34" rx="17" fill={OR} />
-        <path d="M316 112 l6 6 l11 -12" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="341" y="117" fill="#fff" fontSize="13" fontWeight="700" fontFamily="inherit">Sent</text>
+
+      <g transform="translate(232 0)">
+        <Customer />
+      </g>
+
+      {/* ringing waves */}
+      {[0, 0.35, 0.7].map((d) => (
+        <motion.path key={d} d="M232 92 q-10 10 0 20" fill="none" stroke={OR} strokeWidth="2.5" strokeLinecap="round" initial={{ opacity: 0, x: 0 }} animate={{ opacity: [0, 1, 0], x: [-2, -12] }} transition={{ delay: 2.2 + d, duration: 0.9, repeat: 1, repeatDelay: 0.15 }} />
+      ))}
+
+      {/* clock chip */}
+      <motion.g initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.5, ease }}>
+        <rect x="300" y="18" width="88" height="32" rx="16" fill="#fff" />
+        <circle cx="318" cy="34" r="9" fill={NAVY} />
+        <path d="M318 28 v6 l4 3" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+        <text x="332" y="39" fill={NAVY} fontSize="13" fontWeight="800" fontFamily="inherit">2:14 am</text>
+      </motion.g>
+
+      {/* reply bubble */}
+      <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 3.3, type: 'spring', stiffness: 320, damping: 16 }} style={{ originX: 0, originY: 1 }}>
+        <rect x="292" y="62" width="100" height="44" rx="14" fill={OR} />
+        <path d="M300 104 l-6 12 l18 -12 Z" fill={OR} />
+        <text x="302" y="79" fill="#fff" fontSize="9" fontWeight="700" fontFamily="inherit" opacity="0.85">TRIDENT GLASS</text>
+        <text x="302" y="96" fill="#fff" fontSize="13" fontWeight="800" fontFamily="inherit">On our way!</text>
       </motion.g>
     </motion.g>
   );
@@ -120,7 +177,6 @@ function SceneQuote() {
 }
 
 /* ---------- glazier character ---------- */
-const SKIN = '#F2C9A0';
 function Glazier() {
   // drawn facing left; feet at y=240 in local space
   return (

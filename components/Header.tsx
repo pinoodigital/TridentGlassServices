@@ -4,8 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, Phone, Snowflake, X, Zap } from 'lucide-react';
-import { holiday, nav, site } from '@/lib/site';
+import { ChevronDown, Menu, Phone, Snowflake, X, Zap } from 'lucide-react';
+import { holiday, nav, services, site } from '@/lib/site';
 
 export default function Header() {
   const pathname = usePathname();
@@ -55,19 +55,29 @@ export default function Header() {
             <Image src="/logo.png" alt="Trident Glass Services" fill priority className="object-contain object-left" sizes="148px" />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
             {nav.map((item) => {
-              const active = false;
+              const active = !item.href.includes('#') && (pathname === item.href || pathname.startsWith(item.href + '/'));
+              const cls = `nav-link inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors ${active ? 'bg-navy/5 text-navy' : 'text-navy/75 hover:bg-navy/5 hover:text-navy'}`;
+              if (!item.dropdown) return <Link key={item.href} href={item.href} className={cls}>{item.label}</Link>;
               return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`nav-link rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
-                    'text-navy/75 hover:bg-navy/5 hover:text-navy'
-                  } ${active ? 'bg-navy/5 text-navy' : ''}`}
-                >
-                  {item.label}
-                </a>
+                <div key={item.href} className="group/dd relative">
+                  <Link href={item.href} className={cls} aria-haspopup="true">
+                    {item.label} <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover/dd:rotate-180" />
+                  </Link>
+                  <div className="invisible absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:opacity-100">
+                    <div className="grid grid-cols-2 gap-1 rounded-3xl border border-navy/10 bg-white p-3 shadow-[0_30px_60px_-20px_rgba(0,23,54,.35)]">
+                      {services.map((sv) => (
+                        <Link key={sv.slug} href="/#services" className="rounded-xl px-3 py-2 text-sm font-medium text-navy/75 transition-colors hover:bg-sand hover:text-brand">
+                          {sv.name}
+                        </Link>
+                      ))}
+                      <Link href="/#quote" className="col-span-2 mt-1 rounded-xl bg-navy px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-brand">
+                        Not sure? Get a free quote →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </nav>
@@ -75,19 +85,19 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <a
               href={site.phoneHref}
-              className={`hidden items-center gap-2 rounded-full px-4 py-2.5 text-[15px] font-semibold md:inline-flex ${
+              className={`hidden items-center gap-2 rounded-full px-4 py-2.5 text-[15px] font-semibold md:inline-flex xl:hidden 2xl:inline-flex ${
                 'text-navy hover:bg-navy/5'
               }`}
             >
               <Phone className="h-4 w-4 text-brand" aria-hidden /> {site.phone}
             </a>
-            <a href="#quote" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+            <a href="/#quote" className="btn-primary hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
               Get a free quote
             </a>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className={`grid h-11 w-11 place-items-center rounded-full lg:hidden ${'text-navy hover:bg-navy/5'}`}
+              className={`grid h-11 w-11 place-items-center rounded-full xl:hidden ${'text-navy hover:bg-navy/5'}`}
               aria-label="Open menu"
             >
               <Menu className="h-6 w-6" />
@@ -97,7 +107,7 @@ export default function Header() {
       </header>
 
       {/* Mobile menu */}
-      <div className={`fixed inset-0 z-[60] overflow-hidden lg:hidden ${open ? '' : 'pointer-events-none invisible'}`} aria-hidden={!open}>
+      <div className={`fixed inset-0 z-[60] overflow-hidden xl:hidden ${open ? '' : 'pointer-events-none invisible'}`} aria-hidden={!open}>
         <div className={`absolute inset-0 bg-navy-900/60 backdrop-blur-sm transition-opacity ${open ? 'opacity-100' : 'opacity-0'}`} onClick={() => setOpen(false)} />
         <div
           className={`absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-white p-6 shadow-2xl transition-transform duration-300 ${
@@ -114,18 +124,33 @@ export default function Header() {
               <X className="h-6 w-6" />
             </button>
           </div>
-          <nav className="mt-8 flex flex-col" aria-label="Mobile">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-navy/5 py-4 font-display text-2xl font-bold text-navy">
-                {item.label}
-              </a>
-            ))}
+          <nav className="mt-6 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain" aria-label="Mobile">
+            {nav.map((item) =>
+              item.dropdown ? (
+                <details key={item.href} className="group border-b border-navy/5 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-center justify-between py-3.5 font-display text-xl font-bold text-navy">
+                    {item.label} <ChevronDown className="h-5 w-5 text-brand transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="grid grid-cols-2 gap-1 pb-3">
+                    {services.map((sv) => (
+                      <Link key={sv.slug} href="/#services" onClick={() => setOpen(false)} className="rounded-lg px-2 py-1.5 text-sm text-navy/70 hover:bg-sand hover:text-brand">
+                        {sv.name}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              ) : (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-navy/5 py-3.5 font-display text-xl font-bold text-navy">
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
-          <div className="mt-auto space-y-3">
+          <div className="mt-auto space-y-3 pt-4">
             <a href={site.phoneHref} className="btn-dark w-full">
               <Phone className="h-4 w-4" /> Call {site.phone}
             </a>
-            <a href="#quote" onClick={() => setOpen(false)} className="btn-primary w-full">
+            <a href="/#quote" onClick={() => setOpen(false)} className="btn-primary w-full">
               Get a free quote
             </a>
           </div>

@@ -21,12 +21,14 @@ export const site = {
   },
 };
 
-export const nav = [
-  { label: 'Services', href: '#services' },
-  { label: 'Why us', href: '#why-us' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Areas', href: '#areas' },
-  { label: 'Contact', href: '#quote' },
+export const nav: { label: string; href: string; dropdown?: boolean }[] = [
+  { label: 'About us', href: '/#why-us' },
+  { label: 'Services', href: '/#services', dropdown: true },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Consultation', href: '/consultation' },
+  { label: 'Blogs', href: '/blogs' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Contact us', href: '/#quote' },
 ];
 
 export type Service = {
@@ -269,14 +271,18 @@ export const holiday = {
 };
 
 export const quickLinks = [
-  { label: 'About us', href: `${site.url}/about` },
-  { label: 'Projects', href: `${site.url}/projects` },
-  { label: 'Consultation', href: `${site.url}/consultation` },
-  { label: 'Blog', href: `${site.url}/blog` },
-  { label: 'Careers', href: `${site.url}/careers` },
-  { label: 'Contact us', href: `${site.url}/contact` },
+  { label: 'About us', href: '/#why-us' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Consultation', href: '/consultation' },
+  { label: 'Blogs', href: '/blogs' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Contact us', href: '/#quote' },
   { label: 'Privacy Policy', href: `${site.url}/privacy-policy` },
 ];
+
+// Current job openings. Leave empty to show the expression-of-interest form only.
+export type Job = { title: string; type: string; location: string; summary: string; points: string[] };
+export const jobs: Job[] = [];
 
 export type Location = { name: string; city: 'Sydney' | 'Perth'; region: string; lat: number; lng: number };
 

@@ -8,7 +8,7 @@ export default function MobileCallBar() {
         <a href={site.phoneHref} className="btn-dark !py-3">
           <Phone className="h-4 w-4" /> Call now
         </a>
-        <a href="#quote" className="btn-primary !py-3">
+        <a href="/#quote" className="btn-primary !py-3">
           Free quote
         </a>
       </div>

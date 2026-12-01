@@ -17,7 +17,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', light = 
 export function ServiceCard({ s, index = 0 }: { s: Service; index?: number }) {
   return (
     <Reveal delay={(index % 4) * 0.06}>
-      <a href="#quote" className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-navy shadow-card sm:aspect-[4/5] sm:rounded-3xl">
+      <a href="/#quote" className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-navy shadow-card sm:aspect-[4/5] sm:rounded-3xl">
         <Image src={s.image} alt={s.name} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent" />
         <span className="shine" />
@@ -36,22 +36,28 @@ export function ServiceCard({ s, index = 0 }: { s: Service; index?: number }) {
   );
 }
 
-export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: React.ReactNode; intro?: string; image?: string }) {
+export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: string; title: React.ReactNode; intro?: string; image?: string; children?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-navy">
-      {image && (
-        <>
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
-        </>
-      )}
-      <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand/20 blur-3xl" />
-      <div className="container relative py-20 sm:py-28">
-        <Reveal>
+    <section className="relative isolate overflow-hidden bg-white pt-[76px]">
+      <div className="absolute inset-0 -z-20 bg-gradient-to-br from-[#FFF8F2] via-white to-[#EEF3FA]" />
+      <div className="absolute -left-32 top-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-brand/15 blur-[120px]" />
+      <div className="absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(rgba(0,23,54,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(0,23,54,.06)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)]" />
+      <div className="container grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-12">
+        <Reveal className={image ? 'lg:col-span-7' : 'lg:col-span-9'}>
           <span className="eyebrow">{eyebrow}</span>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-6xl">{title}</h1>
-          {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/70">{intro}</p>}
+          <h1 className="mt-5 font-display text-4xl font-black leading-[1.04] tracking-tight text-navy [text-wrap:balance] sm:text-5xl lg:text-6xl">{title}</h1>
+          {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-navy/65">{intro}</p>}
+          {children}
         </Reveal>
+        {image && (
+          <Reveal delay={0.1} className="relative hidden lg:col-span-5 lg:block">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-white p-2.5 shadow-[0_40px_80px_-30px_rgba(0,23,54,.45)] ring-1 ring-navy/10">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
+                <Image src={image} alt="" fill priority sizes="40vw" className="object-cover" />
+              </div>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );
@@ -77,7 +83,7 @@ export function CtaBand() {
               <a href={site.phoneHref} className="btn-primary !py-4 text-base">
                 <Phone className="h-5 w-5" /> {site.phone}
               </a>
-              <a href="#quote" className="btn-ghost !py-4 text-base">
+              <a href="/#quote" className="btn-ghost !py-4 text-base">
                 Get a free quote
               </a>
             </div>

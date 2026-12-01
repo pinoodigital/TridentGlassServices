@@ -49,10 +49,10 @@ export default function Footer() {
             <ul className="mt-5 grid gap-2.5 text-[15px]">
               {services.slice(0, 9).map((s) => (
                 <li key={s.slug}>
-                  <a href="#services" className="link-slide text-white/75">{s.name}</a>
+                  <a href="/#services" className="link-slide text-white/75">{s.name}</a>
                 </li>
               ))}
-              <li><a href="#services" className="font-semibold text-brand">All services →</a></li>
+              <li><a href="/#services" className="font-semibold text-brand">All services →</a></li>
             </ul>
           </div>
           <div>
@@ -61,7 +61,7 @@ export default function Footer() {
               {quickLinks.map((l) => (
                 <li key={l.label}><a href={l.href} className="link-slide text-white/75">{l.label}</a></li>
               ))}
-              <li><a href="#areas" className="link-slide text-white/75">Service areas</a></li>
+              <li><a href="/#areas" className="link-slide text-white/75">Service areas</a></li>
             </ul>
           </div>
           <div className="col-span-2 sm:col-span-1">
@@ -78,7 +78,7 @@ export default function Footer() {
         <div className="container flex flex-col gap-3 py-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#quote" className="hover:text-white">Contact</a>
+            <a href="/#quote" className="hover:text-white">Contact</a>
           </div>
         </div>
       </div>

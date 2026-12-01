@@ -36,7 +36,7 @@ export default function StatsBar() {
         <span className="flex items-center gap-0.5" aria-label={`${site.rating} out of 5 stars`}>
           {[0, 1, 2, 3, 4].map((i) => (
             <motion.span key={i} initial={{ scale: 0, rotate: -40 }} animate={inView ? { scale: 1, rotate: 0 } : {}} transition={{ delay: 0.6 + i * 0.08, type: 'spring', stiffness: 400, damping: 14 }}>
-              <Star className="h-3 w-3 fill-brand text-brand" />
+              <Star className="h-2.5 w-2.5 fill-brand text-brand" />
             </motion.span>
           ))}
         </span>
@@ -89,13 +89,13 @@ export default function StatsBar() {
               {/* faint big number watermark */}
               <s.icon className="pointer-events-none absolute -bottom-3 -right-3 hidden h-16 w-16 text-navy/[.035] sm:block transition-all duration-500 group-hover:-rotate-12 group-hover:text-white/[.07]" aria-hidden />
               <div className="relative flex items-center gap-3">
-                <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-[#FF9A52] text-white shadow-[0_8px_16px_-8px_rgba(252,110,8,.7)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <s.icon className="h-5 w-5" />
+                <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-[#FF9A52] text-white shadow-[0_8px_16px_-8px_rgba(252,110,8,.7)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                  <s.icon className="h-[18px] w-[18px]" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-display text-2xl font-black leading-none tracking-tight text-navy transition-colors duration-300 group-hover:text-white sm:text-3xl">{s.value}</p>
-                  <p className="mt-1 text-[12px] font-medium text-navy/55 transition-colors duration-300 group-hover:text-white/60 sm:text-[11px] sm:font-semibold sm:uppercase sm:tracking-wider">{s.label}</p>
-                  <div className="mt-0.5 hidden text-xs text-navy/60 transition-colors duration-300 group-hover:text-white/75 sm:block">{s.detail}</div>
+                  <p className="font-display text-xl font-black leading-none tracking-tight text-navy transition-colors duration-300 group-hover:text-white sm:text-2xl">{s.value}</p>
+                  <p className="mt-1 text-[11px] font-medium text-navy/55 transition-colors duration-300 group-hover:text-white/60 sm:text-[10px] sm:font-semibold sm:uppercase sm:tracking-wider">{s.label}</p>
+                  <div className="mt-0.5 hidden text-[11px] text-navy/60 transition-colors duration-300 group-hover:text-white/75 sm:block">{s.detail}</div>
                 </div>
               </div>
             </motion.div>

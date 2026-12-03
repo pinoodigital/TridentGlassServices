@@ -142,7 +142,15 @@ export default function Footer() {
       {/* bottom bar */}
       <div className="relative border-t border-white/10">
         <div className="container flex flex-col gap-4 py-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.legalName} · ABN {site.abn}</p>
+          <div className="space-y-1">
+            <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved. <span className="whitespace-nowrap">ABN {site.abn}</span></p>
+            <p>
+              Designed &amp; Developed by{' '}
+              <a href="https://digitalyazhi.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand transition-colors hover:text-white">
+                Digital Yazhi
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <a href={`${site.url}/privacy-policy`} className="hover:text-white">Privacy Policy</a>
             <Link href="/#quote" className="hover:text-white">Contact</Link>

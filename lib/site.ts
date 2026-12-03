@@ -26,7 +26,7 @@ export const site = {
 
 export const nav: { label: string; href: string; dropdown?: boolean }[] = [
   { label: 'About us', href: '/#why-us' },
-  { label: 'Services', href: '/#services', dropdown: true },
+  { label: 'Services', href: '/services', dropdown: true },
   { label: 'Projects', href: '/#projects' },
   { label: 'Consultation', href: '/consultation' },
   { label: 'Blogs', href: '/blogs' },
@@ -48,7 +48,7 @@ export type Service = {
 // NOTE: service copy is a starting draft — review wording before going live.
 export const services: Service[] = [
   {
-    slug: 'glass-repairs',
+    slug: 'glass-repairs-services',
     name: 'Glass Repairs',
     short: 'Broken, cracked or damaged glass made safe and fixed fast — 24/7.',
     intro: 'Broken glass is a safety and security risk. Our glaziers respond day or night to board up, make safe and repair damaged glass in homes and businesses across Sydney.',
@@ -68,7 +68,7 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    slug: 'sliding-glass-doors',
+    slug: 'sliding-glass-door',
     name: 'Sliding Glass Doors',
     short: 'Sliding door glass, rollers and tracks repaired so they glide like new.',
     intro: 'Stiff, noisy or damaged sliding doors are one of the most common jobs we see. We replace glass, rollers, tracks and locks so your door slides smoothly and seals properly again.',
@@ -78,7 +78,7 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    slug: 'shower-screens',
+    slug: 'shower-screens-repairs',
     name: 'Shower Screens',
     short: 'Shower screen repairs, replacement and new installations.',
     intro: 'From pivot doors to sliding and corner enclosures, we repair, replace and install shower screens that look clean, seal well and are built for daily use.',
@@ -88,7 +88,7 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    slug: 'office-partitions',
+    slug: 'glass-office-partitions',
     name: 'Office Partitions',
     short: 'Glass partitions that open up workspaces and let the light through.',
     intro: 'Glass office partitions create meeting rooms and private offices without losing natural light. We design, supply and install partition systems for offices of every size.',
@@ -98,7 +98,7 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    slug: 'pool-fencing',
+    slug: 'glass-pool-fencing',
     name: 'Pool Fencing',
     short: 'Glass pool fencing that keeps the view open and the area secure.',
     intro: 'Glass pool fencing gives you a clear view of the water and a clean, modern look. We supply, install and repair glass pool fence panels, posts and gates.',
@@ -108,7 +108,7 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    slug: 'window-glazing',
+    slug: 'window-glazing-service',
     name: 'Window Glazing',
     short: 'Window glass for homes and buildings, cut and fitted to size.',
     intro: 'We glaze and re-glaze windows of all types, from small bathroom windows to large living-room panes, using glass suited to safety, privacy and comfort.',
@@ -128,7 +128,7 @@ export const services: Service[] = [
     featured: true,
   },
   {
-    slug: 'double-glazing',
+    slug: 'double-glazing-services',
     name: 'Double Glazing',
     short: 'Double glazed units for a quieter, more comfortable home.',
     intro: 'Double glazing helps reduce outside noise and improve comfort. We supply and install double glazed units to suit your existing frames or new windows.',
@@ -137,7 +137,7 @@ export const services: Service[] = [
     group: 'Doors & Windows',
   },
   {
-    slug: 'windows-doors',
+    slug: 'glass-windows-doors',
     name: 'Windows & Doors',
     short: 'New and replacement windows and doors, supplied and installed.',
     intro: 'We supply and install windows and doors for renovations and replacements, and repair the hardware that keeps them working smoothly.',
@@ -146,7 +146,7 @@ export const services: Service[] = [
     group: 'Doors & Windows',
   },
   {
-    slug: 'glass-balustrade',
+    slug: 'glass-balustrade-services',
     name: 'Glass Balustrade',
     short: 'Glass balustrades for balconies, stairs and decks.',
     intro: 'Glass balustrades keep balconies, stairs and decks safe while keeping the outlook open. We install and repair balustrade glass and fixings.',
@@ -155,7 +155,7 @@ export const services: Service[] = [
     group: 'Outdoor & Safety',
   },
   {
-    slug: 'glass-roof',
+    slug: 'glass-roof-services',
     name: 'Glass Roof',
     short: 'Glass roofing and skylight panels that bring light in.',
     intro: 'Glass roofs and roof panels bring natural light into living areas and outdoor spaces. We supply, install and replace roof glass.',
@@ -173,7 +173,7 @@ export const services: Service[] = [
     group: 'Bathroom & Kitchen',
   },
   {
-    slug: 'mirrors',
+    slug: 'mirrors-and-lift-mirrors',
     name: 'Mirrors & Lift Mirrors',
     short: 'Wall, bathroom, gym and lift mirrors cut and installed to size.',
     intro: 'We cut and install mirrors for bathrooms, wardrobes, gyms and lifts, sized to your space and fixed securely.',
@@ -182,7 +182,7 @@ export const services: Service[] = [
     group: 'Bathroom & Kitchen',
   },
   {
-    slug: 'table-tops',
+    slug: 'table-tops-repairs',
     name: 'Table Tops',
     short: 'Glass table tops cut, edged and finished to size.',
     intro: 'Protect timber furniture or create a modern finish with a glass table top, cut and edged to your exact size and shape.',
@@ -209,6 +209,8 @@ export const services: Service[] = [
     group: 'Commercial',
   },
 ];
+
+export const serviceHref = (slug: string) => `/services/${slug}`;
 
 export const serviceGroups = Array.from(new Set(services.map((s) => s.group)));
 

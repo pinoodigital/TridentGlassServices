@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import type { Service } from '@/lib/site';
-import { site } from '@/lib/site';
+import { serviceHref, site } from '@/lib/site';
 import Reveal from './Reveal';
 
 export function SectionHeading({ eyebrow, title, intro, align = 'left', light = false }: { eyebrow: string; title: React.ReactNode; intro?: string; align?: 'left' | 'center'; light?: boolean }) {
@@ -17,7 +17,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', light = 
 export function ServiceCard({ s, index = 0 }: { s: Service; index?: number }) {
   return (
     <Reveal delay={(index % 4) * 0.06}>
-      <a href="/#quote" className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-navy shadow-card sm:aspect-[4/5] sm:rounded-3xl">
+      <a href={serviceHref(s.slug)} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-navy shadow-card sm:aspect-[4/5] sm:rounded-3xl">
         <Image src={s.image} alt={s.name} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/40 to-transparent" />
         <span className="shine" />
@@ -25,7 +25,7 @@ export function ServiceCard({ s, index = 0 }: { s: Service; index?: number }) {
           <h3 className="font-display text-lg font-bold leading-tight text-white sm:text-2xl">{s.name}</h3>
           <p className="mt-2 line-clamp-2 hidden text-sm text-white/75 sm:block">{s.short}</p>
           <span className="mt-2 inline-flex sm:mt-4 items-center gap-1.5 text-sm font-semibold text-brand">
-            Get a quote <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            View service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
         </div>
         <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full sm:right-4 sm:top-4 sm:h-10 sm:w-10 border border-white/25 bg-white/10 text-white backdrop-blur transition-colors group-hover:bg-brand group-hover:border-brand">
@@ -36,7 +36,7 @@ export function ServiceCard({ s, index = 0 }: { s: Service; index?: number }) {
   );
 }
 
-export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: string; title: React.ReactNode; intro?: string; image?: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, intro, image, children, crumbs }: { eyebrow: string; title: React.ReactNode; intro?: string; image?: string; children?: React.ReactNode; crumbs?: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden bg-white pt-[76px]">
       <div className="absolute inset-0 -z-20 bg-gradient-to-br from-[#FFF8F2] via-white to-[#EEF3FA]" />
@@ -44,6 +44,7 @@ export function PageHero({ eyebrow, title, intro, image, children }: { eyebrow: 
       <div className="absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(rgba(0,23,54,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(0,23,54,.06)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)]" />
       <div className="container grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-12">
         <Reveal className={image ? 'lg:col-span-7' : 'lg:col-span-9'}>
+          {crumbs}
           <span className="eyebrow">{eyebrow}</span>
           <h1 className="mt-5 font-display text-4xl font-black leading-[1.04] tracking-tight text-navy [text-wrap:balance] sm:text-5xl lg:text-6xl">{title}</h1>
           {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-navy/65">{intro}</p>}

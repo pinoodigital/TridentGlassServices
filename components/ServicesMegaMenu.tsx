@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Clock, Phone } from 'lucide-react';
 import { useState } from 'react';
-import { serviceGroups, services, site } from '@/lib/site';
+import { serviceGroups, serviceHref, services, site } from '@/lib/site';
 import { iconFor } from '@/lib/serviceIcons';
 
 export default function ServicesMegaMenu() {
@@ -32,7 +32,7 @@ export default function ServicesMegaMenu() {
                     return (
                       <li key={s.slug}>
                         <Link
-                          href="/#services"
+                          href={serviceHref(s.slug)}
                           onMouseEnter={() => setActive(s.slug)}
                           onFocus={() => setActive(s.slug)}
                           className={`group/item flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-semibold transition-all duration-200 ${on ? 'bg-sand text-navy' : 'text-navy/70 hover:text-navy'}`}
@@ -77,8 +77,8 @@ export default function ServicesMegaMenu() {
                 </ul>
               </motion.div>
             </AnimatePresence>
-            <Link href="/#quote" className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-brand hover:text-white">
-              Get a free quote <ArrowRight className="h-4 w-4" />
+            <Link href={serviceHref(cur.slug)} className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-brand hover:text-white">
+              View service <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -89,9 +89,14 @@ export default function ServicesMegaMenu() {
         <p className="flex items-center gap-2 text-navy/65">
           <Clock className="h-4 w-4 text-brand" /> Broken glass? Emergency call-outs 24/7
         </p>
-        <a href={site.phoneHref} className="inline-flex items-center gap-2 font-bold text-navy hover:text-brand">
-          <Phone className="h-4 w-4 text-brand" /> {site.phone}
-        </a>
+        <div className="flex items-center gap-5">
+          <Link href="/services" className="inline-flex items-center gap-1.5 font-bold text-navy transition-all hover:gap-2.5 hover:text-brand">
+            All {services.length} services <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a href={site.phoneHref} className="inline-flex items-center gap-2 font-bold text-navy hover:text-brand">
+            <Phone className="h-4 w-4 text-brand" /> {site.phone}
+          </a>
+        </div>
       </div>
     </div>
   );

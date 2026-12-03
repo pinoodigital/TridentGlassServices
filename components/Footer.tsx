@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUp, Award, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { quickLinks, services, site, suburbs } from '@/lib/site';
+import { quickLinks, serviceHref, services, site, suburbs } from '@/lib/site';
 
 const socials = [
   {
@@ -120,10 +120,10 @@ export default function Footer() {
             <Heading>Services</Heading>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
               {services.slice(0, 12).map((s) => (
-                <li key={s.slug}><Link href="/#services" className="link-slide text-white/70">{s.name}</Link></li>
+                <li key={s.slug}><Link href={serviceHref(s.slug)} className="link-slide text-white/70">{s.name}</Link></li>
               ))}
               <li className="col-span-2 pt-1">
-                <Link href="/#services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">All {services.length} services <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">All {services.length} services <ArrowRight className="h-4 w-4" /></Link>
               </li>
             </ul>
           </div>

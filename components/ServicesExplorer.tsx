@@ -2,38 +2,18 @@
 
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  AppWindow, ArrowRight, ArrowUpRight, Building2, Check, CookingPot, DoorClosed, DoorOpen, Fence, House, Layers, RefreshCw,
-  Ruler, ShowerHead, Sparkles, Store, Table, ToggleRight, Waves, Wrench, type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Sparkles } from 'lucide-react';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { serviceGroups, services, type Service } from '@/lib/site';
+import { serviceGroups, serviceHref, services, type Service } from '@/lib/site';
+import { iconFor } from '@/lib/serviceIcons';
 
-const icons: Record<string, LucideIcon> = {
-  'glass-repairs': Wrench,
-  'glass-replacement': RefreshCw,
-  'sliding-glass-doors': DoorOpen,
-  'shower-screens': ShowerHead,
-  'office-partitions': Building2,
-  'pool-fencing': Waves,
-  'window-glazing': AppWindow,
-  'shop-fronts': Store,
-  'double-glazing': Layers,
-  'windows-doors': DoorClosed,
-  'glass-balustrade': Fence,
-  'glass-roof': House,
-  'glass-splashbacks': CookingPot,
-  mirrors: Sparkles,
-  'table-tops': Table,
-  'switch-glass': ToggleRight,
-  'custom-glass': Ruler,
-};
 
 function Card({ s, featured, badge }: { s: Service; featured: boolean; badge?: boolean }) {
-  const Icon = icons[s.slug] ?? Wrench;
+  const Icon = iconFor(s.slug);
   return (
-    <a
-      href="#quote"
+    <Link
+      href={serviceHref(s.slug)}
       className={`group relative flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-navy p-4 text-white shadow-card outline-none ring-brand/0 transition-shadow duration-300 focus-visible:ring-4 focus-visible:ring-brand/60 sm:p-6 ${
         featured ? 'min-h-[340px] sm:min-h-[476px]' : 'min-h-[190px] sm:min-h-[230px]'
       }`}
@@ -76,12 +56,12 @@ function Card({ s, featured, badge }: { s: Service; featured: boolean; badge?: b
               ))}
             </ul>}
             <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand">
-              Get a free quote <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              View service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
           </div>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -159,16 +139,16 @@ export default function ServicesExplorer() {
           <p className="shrink-0 text-sm font-bold uppercase tracking-widest text-navy/45">Also available</p>
           <div className="flex flex-wrap gap-2">
             {more.map((s) => {
-              const Icon = icons[s.slug] ?? Wrench;
+              const Icon = iconFor(s.slug);
               return (
-                <button
+                <Link
                   key={s.slug}
-                  onClick={() => setGroup(s.group)}
+                  href={serviceHref(s.slug)}
                   className="group inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-navy shadow-sm ring-1 ring-navy/5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy hover:text-white"
                 >
                   <Icon className="h-4 w-4 text-brand transition-colors group-hover:text-brand" />
                   {s.name}
-                </button>
+                </Link>
               );
             })}
           </div>

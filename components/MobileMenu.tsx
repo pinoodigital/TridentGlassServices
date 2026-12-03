@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { ArrowRight, Briefcase, CalendarCheck, ChevronDown, Clock, FolderOpen, Layers, Mail, Newspaper, Phone, Users, X } from 'lucide-react';
 import { useState } from 'react';
-import { services, site } from '@/lib/site';
+import { serviceHref, services, site } from '@/lib/site';
 import { iconFor } from '@/lib/serviceIcons';
 
 const links = [
@@ -69,7 +69,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
                         const Icon = iconFor(s.slug);
                         return (
                           <motion.div key={s.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.02 }}>
-                            <Link href="/#services" onClick={onClose} className="flex h-full flex-col items-center gap-2 rounded-2xl bg-white/[.06] px-1.5 py-3 text-center transition-colors active:bg-brand hover:bg-white/[.12]">
+                            <Link href={serviceHref(s.slug)} onClick={onClose} className="flex h-full flex-col items-center gap-2 rounded-2xl bg-white/[.06] px-1.5 py-3 text-center transition-colors active:bg-brand hover:bg-white/[.12]">
                               <Icon className="h-5 w-5 text-brand" />
                               <span className="text-[11px] font-semibold leading-tight text-white/85">{s.name}</span>
                             </Link>

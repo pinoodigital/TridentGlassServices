@@ -5,7 +5,7 @@ import type * as Leaflet from 'leaflet';
 import { useEffect, useRef } from 'react';
 import { hq, type Location } from '@/lib/site';
 
-type Props = { locations: Location[]; selected: string | null; onSelect: (name: string) => void };
+type Props = { locations: Location[]; selected: string | null; onSelect: (name: string) => void; zoom?: number };
 
 const pinHtml = (active: boolean) =>
   active
@@ -96,7 +96,9 @@ export default function MapView({ locations, selected, onSelect }: Props) {
         mk.addTo(layer.current);
         markers.current[loc.name] = mk;
       }
-      if (!selected && locations.length) {
+      const sel = selected ? locations.find((l) => l.name === selected) : undefined;
+      if (sel) m.setView([sel.lat, sel.lng], m.getZoom() > 12 ? m.getZoom() : 12, { animate: false });
+      else if (locations.length) {
         if (locations.length === 1) m.flyTo([locations[0].lat, locations[0].lng], 11, { duration: 1 });
         else m.flyToBounds(lib.latLngBounds(locations.map((l) => [l.lat, l.lng] as [number, number])), { padding: el.current && el.current.clientWidth < 500 ? [24, 24] : [50, 50], duration: 1, maxZoom: 11 });
       }

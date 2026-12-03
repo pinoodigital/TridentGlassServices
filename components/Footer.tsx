@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUp, Award, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { quickLinks, serviceHref, services, site, suburbs } from '@/lib/site';
+import { locationByName, locationHref, quickLinks, serviceHref, services, site, suburbs } from '@/lib/site';
 
 const socials = [
   {
@@ -139,11 +139,11 @@ export default function Footer() {
             <Heading>Service areas</Heading>
             <div className="mt-5 flex flex-wrap gap-1.5">
               {suburbs.slice(0, 9).map((s) => (
-                <Link key={s} href="/#areas" className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-white/65 transition-colors hover:border-brand hover:text-white">{s}</Link>
+                <Link key={s} href={locationByName(s) ? locationHref(locationByName(s)!.slug) : '/#areas'} className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-white/65 transition-colors hover:border-brand hover:text-white">{s}</Link>
               ))}
             </div>
-            <Link href="/#areas" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-all hover:gap-2.5">
-              Check your suburb <ArrowRight className="h-4 w-4" />
+            <Link href="/service-areas" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-all hover:gap-2.5">
+              All service areas <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

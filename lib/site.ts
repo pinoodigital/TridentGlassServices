@@ -289,32 +289,52 @@ export const quickLinks = [
 export type Job = { title: string; type: string; location: string; summary: string; points: string[] };
 export const jobs: Job[] = [];
 
-export type Location = { name: string; city: 'Sydney' | 'Perth'; region: string; lat: number; lng: number };
+export type Location = { slug: string; name: string; city: 'Sydney' | 'Perth'; region: string; lat: number; lng: number };
 
-// Service locations shown on the map. Add more suburbs here — one line each.
+// Service locations shown on the map. Each one has its own page at /<slug> —
+// slugs match the current tridentglassservices.com.au suburb pages so existing links and rankings carry over.
 export const hq = { name: 'Trident Glass HQ — Seven Hills', lat: -33.779, lng: 150.948 };
 export const locations: Location[] = [
-  { name: 'Parramatta', city: 'Sydney', region: 'Western Sydney', lat: -33.815, lng: 151.0011 },
-  { name: 'Westmead', city: 'Sydney', region: 'Western Sydney', lat: -33.8076, lng: 150.9877 },
-  { name: 'Blacktown', city: 'Sydney', region: 'Western Sydney', lat: -33.771, lng: 150.9057 },
-  { name: 'Seven Hills', city: 'Sydney', region: 'Western Sydney', lat: -33.774, lng: 150.936 },
-  { name: 'Doonside', city: 'Sydney', region: 'Western Sydney', lat: -33.765, lng: 150.869 },
-  { name: 'Girraween', city: 'Sydney', region: 'Western Sydney', lat: -33.8, lng: 150.948 },
-  { name: 'Guildford', city: 'Sydney', region: 'Western Sydney', lat: -33.853, lng: 150.987 },
-  { name: 'Merrylands', city: 'Sydney', region: 'Western Sydney', lat: -33.836, lng: 150.992 },
-  { name: 'Penrith', city: 'Sydney', region: 'Western Sydney', lat: -33.751, lng: 150.6942 },
-  { name: 'Liverpool', city: 'Sydney', region: 'South West Sydney', lat: -33.92, lng: 150.923 },
-  { name: 'Warwick Farm', city: 'Sydney', region: 'South West Sydney', lat: -33.913, lng: 150.935 },
-  { name: 'Campbelltown', city: 'Sydney', region: 'South West Sydney', lat: -34.065, lng: 150.814 },
-  { name: 'Castle Hill', city: 'Sydney', region: 'Hills District', lat: -33.731, lng: 151.004 },
-  { name: 'Baulkham Hills', city: 'Sydney', region: 'Hills District', lat: -33.76, lng: 150.993 },
-  { name: 'Bella Vista', city: 'Sydney', region: 'Hills District', lat: -33.741, lng: 150.954 },
-  { name: 'Kellyville', city: 'Sydney', region: 'Hills District', lat: -33.71, lng: 150.959 },
-  { name: 'Rouse Hill', city: 'Sydney', region: 'Hills District', lat: -33.682, lng: 150.915 },
-  { name: 'The Ponds', city: 'Sydney', region: 'Hills District', lat: -33.703, lng: 150.907 },
-  { name: 'Chatswood', city: 'Sydney', region: 'Northern Sydney', lat: -33.797, lng: 151.183 },
-  { name: 'Hornsby', city: 'Sydney', region: 'Northern Sydney', lat: -33.703, lng: 151.099 },
-  { name: 'Mortlake', city: 'Sydney', region: 'Inner West', lat: -33.843, lng: 151.107 },
-  { name: 'Mona Vale', city: 'Sydney', region: 'Northern Beaches', lat: -33.677, lng: 151.303 },
-  { name: 'Perth', city: 'Perth', region: 'Western Australia', lat: -31.9523, lng: 115.8613 },
+  { slug: 'parramatta-nsw', name: 'Parramatta', city: 'Sydney', region: 'Western Sydney', lat: -33.815, lng: 151.0011 },
+  { slug: 'westmead-nsw', name: 'Westmead', city: 'Sydney', region: 'Western Sydney', lat: -33.8076, lng: 150.9877 },
+  { slug: 'blacktown-nsw', name: 'Blacktown', city: 'Sydney', region: 'Western Sydney', lat: -33.771, lng: 150.9057 },
+  { slug: 'seven-hills-nsw', name: 'Seven Hills', city: 'Sydney', region: 'Western Sydney', lat: -33.774, lng: 150.936 },
+  { slug: 'doonside-nsw', name: 'Doonside', city: 'Sydney', region: 'Western Sydney', lat: -33.765, lng: 150.869 },
+  { slug: 'girraween-nsw', name: 'Girraween', city: 'Sydney', region: 'Western Sydney', lat: -33.8, lng: 150.948 },
+  { slug: 'glass-repair-services-guilford-nsw', name: 'Guildford', city: 'Sydney', region: 'Western Sydney', lat: -33.853, lng: 150.987 },
+  { slug: 'merrylands-nsw', name: 'Merrylands', city: 'Sydney', region: 'Western Sydney', lat: -33.836, lng: 150.992 },
+  { slug: 'penrith-nsw', name: 'Penrith', city: 'Sydney', region: 'Western Sydney', lat: -33.751, lng: 150.6942 },
+  { slug: 'auburn-nsw', name: 'Auburn', city: 'Sydney', region: 'Western Sydney', lat: -33.849, lng: 151.033 },
+  { slug: 'installation-services-liverpool-nsw', name: 'Liverpool', city: 'Sydney', region: 'South West Sydney', lat: -33.92, lng: 150.923 },
+  { slug: 'warwick', name: 'Warwick Farm', city: 'Sydney', region: 'South West Sydney', lat: -33.913, lng: 150.935 },
+  { slug: 'campbelltown-nsw', name: 'Campbelltown', city: 'Sydney', region: 'South West Sydney', lat: -34.065, lng: 150.814 },
+  { slug: 'castle-hills-nsw', name: 'Castle Hill', city: 'Sydney', region: 'Hills District', lat: -33.731, lng: 151.004 },
+  { slug: 'baulkham-hills-nsw', name: 'Baulkham Hills', city: 'Sydney', region: 'Hills District', lat: -33.76, lng: 150.993 },
+  { slug: 'bella-vista-nsw', name: 'Bella Vista', city: 'Sydney', region: 'Hills District', lat: -33.741, lng: 150.954 },
+  { slug: 'norwest-nsw', name: 'Norwest', city: 'Sydney', region: 'Hills District', lat: -33.733, lng: 150.962 },
+  { slug: 'kellyville-nsw', name: 'Kellyville', city: 'Sydney', region: 'Hills District', lat: -33.71, lng: 150.959 },
+  { slug: 'rouse-hill-nsw', name: 'Rouse Hill', city: 'Sydney', region: 'Hills District', lat: -33.682, lng: 150.915 },
+  { slug: 'the-ponds-nsw', name: 'The Ponds', city: 'Sydney', region: 'Hills District', lat: -33.703, lng: 150.907 },
+  { slug: 'chatswood-nsw', name: 'Chatswood', city: 'Sydney', region: 'Northern Sydney', lat: -33.797, lng: 151.183 },
+  { slug: 'st-ives-nsw', name: 'St Ives', city: 'Sydney', region: 'Northern Sydney', lat: -33.73, lng: 151.158 },
+  { slug: 'mosman-nsw', name: 'Mosman', city: 'Sydney', region: 'Northern Sydney', lat: -33.829, lng: 151.244 },
+  { slug: 'epping-nsw', name: 'Epping', city: 'Sydney', region: 'Northern Sydney', lat: -33.7728, lng: 151.082 },
+  { slug: 'hornsby-nsw', name: 'Hornsby', city: 'Sydney', region: 'Northern Sydney', lat: -33.703, lng: 151.099 },
+  { slug: 'concord-nsw', name: 'Concord', city: 'Sydney', region: 'Inner West', lat: -33.847, lng: 151.104 },
+  { slug: 'lidcombe-nsw', name: 'Lidcombe', city: 'Sydney', region: 'Inner West', lat: -33.8644, lng: 151.0447 },
+  { slug: 'ashfield-nsw', name: 'Ashfield', city: 'Sydney', region: 'Inner West', lat: -33.888, lng: 151.125 },
+  { slug: 'mortlake-nsw', name: 'Mortlake', city: 'Sydney', region: 'Inner West', lat: -33.843, lng: 151.107 },
+  { slug: 'surry-hills-nsw', name: 'Surry Hills', city: 'Sydney', region: 'Eastern Suburbs', lat: -33.8886, lng: 151.2094 },
+  { slug: 'mona-vale-nsw', name: 'Mona Vale', city: 'Sydney', region: 'Northern Beaches', lat: -33.677, lng: 151.303 },
+  { slug: 'perth', name: 'Perth', city: 'Perth', region: 'Western Australia', lat: -31.9523, lng: 115.8613 },
 ];
+
+export const locationHref = (slug: string) => `/${slug}`;
+export const locationByName = (name: string) => locations.find((l) => l.name === name);
+
+/** Straight-line distance in km. */
+export function kmBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const r = (d: number) => (d * Math.PI) / 180;
+  const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}

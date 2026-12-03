@@ -2,9 +2,10 @@
 
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Clock, MapPin, Phone, Search, X } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Clock, MapPin, Phone, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { locations, site } from '@/lib/site';
+import { locationHref, locations, site } from '@/lib/site';
 import Reveal from './Reveal';
 
 const MapView = dynamic(() => import('./MapView'), {
@@ -106,7 +107,7 @@ export default function LocationsSection() {
                   </li>
                 )}
               </ul>
-              <p className="mt-4 text-sm text-white/80">Not listed? We travel across greater Sydney — just ask.</p>
+              <p className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-white/80">Not listed? We travel across greater Sydney — just ask. <Link href="/service-areas" className="inline-flex items-center gap-1 font-bold text-white underline-offset-4 hover:underline">All areas <ArrowRight className="h-3.5 w-3.5" /></Link></p>
             </div>
 
             {/* Map */}
@@ -131,6 +132,9 @@ export default function LocationsSection() {
                       <a href={site.phoneHref} className="btn-dark !px-3 !py-2.5 !text-sm"><Phone className="h-4 w-4" /> Call</a>
                       <a href="#quote" className="btn-primary !px-3 !py-2.5 !text-sm">Free quote</a>
                     </div>
+                    <Link href={locationHref(sel.slug)} className="group mt-3 flex items-center justify-between rounded-xl bg-sand px-3.5 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
+                      Glass services in {sel.name} <ArrowRight className="h-4 w-4 text-brand transition-transform group-hover:translate-x-1" />
+                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>

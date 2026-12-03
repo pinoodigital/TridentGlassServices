@@ -19,6 +19,8 @@ export const site = {
     instagram: 'https://www.instagram.com/tridentglassservices',
     linkedin: 'https://www.linkedin.com/company/tridentglassservices',
     x: 'https://x.com/trident_glass',
+    tiktok: 'https://www.tiktok.com/@trident_glass_services',
+    youtube: 'https://www.youtube.com/@TridentGlassServices',
   },
 };
 

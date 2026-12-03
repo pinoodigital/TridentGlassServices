@@ -31,7 +31,7 @@ export default function StatsBar() {
     {
       icon: Star,
       value: <Count to={rating} decimals={1} start={inView} />,
-      label: 'Customer rating',
+      label: 'Google rating',
       detail: (
         <span className="flex items-center gap-0.5" aria-label={`${site.rating} out of 5 stars`}>
           {[0, 1, 2, 3, 4].map((i) => (

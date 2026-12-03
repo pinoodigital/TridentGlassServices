@@ -6,6 +6,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  html { overflow-x: clip; }
   body { @apply bg-white text-ink antialiased; overflow-x: clip; }
   ::selection { @apply bg-brand text-white; }
 }

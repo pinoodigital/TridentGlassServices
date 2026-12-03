@@ -11,7 +11,10 @@ export const site = {
   agwa: '35383',
   nswSupplierUrl: 'https://buy.nsw.gov.au/supplier/profile/137158',
   years: '14+',
-  rating: '5.0',
+  // Google rating snapshot — used until live Google reviews are connected (see lib/reviews.ts)
+  rating: '4.9',
+  reviewCount: 102,
+  googleReviewsUrl: 'https://www.google.com/search?q=Trident+Glass+Services+Seven+Hills+reviews',
   suburbsCount: 38,
   url: 'https://www.tridentglassservices.com.au',
   socials: {

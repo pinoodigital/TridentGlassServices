@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, BadgeCheck, Check, ChevronRight, Clock, MapPin, Navigation, Phone, Plus, ShieldCheck } from 'lucide-react';
 import LocationMap from '@/components/LocationMap';
+import GoogleReviews from '@/components/GoogleReviews';
 import Reveal from '@/components/Reveal';
 import RequestForm from '@/components/RequestForm';
 import { CtaBand, PageHero, SectionHeading } from '@/components/ui';
@@ -235,6 +236,8 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
           </div>
         </div>
       </section>
+
+      <GoogleReviews />
 
       <CtaBand />
     </>

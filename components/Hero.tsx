@@ -196,7 +196,7 @@ export default function Hero() {
           <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-navy/65">
             <li className="flex items-center gap-2">
               <span className="flex">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-brand text-brand" />)}</span>
-              <span className="font-semibold text-navy">{site.rating}</span> rated
+              <a href="/#reviews" className="underline-offset-4 hover:text-brand hover:underline"><span className="font-semibold text-navy">{site.rating}</span> on Google · {site.reviewCount} reviews</a>
             </li>
             <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand" /> AGWA member</li>
             <li><a href={site.nswSupplierUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 underline-offset-4 transition-colors hover:text-brand hover:underline"><Award className="h-4 w-4 text-brand" /> NSW Government supplier</a></li>

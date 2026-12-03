@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, BadgeCheck, Camera, Check, ChevronRight, ClipboardCheck, Hammer, Phone, Plus, Ruler } from 'lucide-react';
+import GoogleReviews from '@/components/GoogleReviews';
 import Reveal from '@/components/Reveal';
 import RequestForm from '@/components/RequestForm';
 import { CtaBand, PageHero, SectionHeading } from '@/components/ui';
@@ -265,6 +266,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           })}
         </div>
       </section>
+
+      <GoogleReviews />
 
       <CtaBand />
     </>

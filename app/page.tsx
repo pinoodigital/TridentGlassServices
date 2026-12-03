@@ -10,6 +10,7 @@ import WhyTrident from '@/components/WhyTrident';
 import Reveal from '@/components/Reveal';
 import ProjectGallery from '@/components/ProjectGallery';
 import QuoteForm from '@/components/QuoteForm';
+import GoogleReviews from '@/components/GoogleReviews';
 import { CtaBand, SectionHeading } from '@/components/ui';
 import { clients, faqs, projects, services, site } from '@/lib/site';
 
@@ -113,6 +114,8 @@ export default function Home() {
       </section>
 
       <LocationsSection />
+
+      <GoogleReviews />
 
       {/* FAQ + quote */}
       <section id="quote" className="scroll-mt-20 bg-sand py-20 sm:py-28">

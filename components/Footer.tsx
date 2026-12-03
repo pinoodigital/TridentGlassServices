@@ -1,86 +1,161 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
-import { quickLinks, services, site } from '@/lib/site';
+import { ArrowRight, ArrowUp, Award, Clock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { quickLinks, services, site, suburbs } from '@/lib/site';
 
-function Social({ href, label, d }: { href: string; label: string; d: string }) {
+const socials = [
+  {
+    label: 'Facebook',
+    href: site.socials.facebook,
+    icon: <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" fill="currentColor" />,
+  },
+  {
+    label: 'Instagram',
+    href: site.socials.instagram,
+    icon: (
+      <g fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+      </g>
+    ),
+  },
+  {
+    label: 'LinkedIn',
+    href: site.socials.linkedin,
+    icon: <path d="M6.9 21H3.3V9.3h3.6V21zM5.1 7.7a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM21 21h-3.6v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.7V9.3h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5V21z" fill="currentColor" />,
+  },
+  {
+    label: 'X',
+    href: site.socials.x,
+    icon: <path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" fill="currentColor" />,
+  },
+];
+
+const contacts = [
+  { icon: Phone, label: 'Call 24/7', value: site.phone, href: site.phoneHref, external: false },
+  { icon: Mail, label: 'Email us', value: site.email, href: `mailto:${site.email}`, external: false },
+  { icon: MapPin, label: 'Visit', value: 'Unit 7, 3 Tollis Place, Seven Hills NSW 2147', href: site.mapHref, external: true },
+];
+
+function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-brand hover:bg-brand hover:text-white">
-      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-        <path d={d} />
-      </svg>
-    </a>
+    <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/45">
+      <span className="h-px w-4 bg-brand" /> {children}
+    </h3>
   );
 }
-
-const icons = {
-  facebook: 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z',
-  instagram: 'M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17 2.8 15.5 2.7C14 2.6 10 2.6 8.5 2.7 7 2.8 5.7 3.1 4.6 4.2S3.1 6.6 3 8.1c-.1 1.5-.1 6.3 0 7.8.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 5.5.1 7 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.3 0-7.8z',
-  linkedin: 'M6.9 21H3.3V9.3h3.6V21zM5.1 7.7a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM21 21h-3.6v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H9.7V9.3h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5V21z',
-  x: 'M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z',
-};
 
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-900 pb-24 text-white sm:pb-0">
-      <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
-      <div className="container relative grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
+      <div className="pointer-events-none absolute -right-40 -top-20 h-[28rem] w-[28rem] rounded-full bg-brand/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-sky-500/5 blur-[120px]" />
+
+      {/* contact strip */}
+      <div className="container relative pt-14 sm:pt-16">
+        <div className="grid gap-3 md:grid-cols-3">
+          {contacts.map((c) => (
+            <a
+              key={c.label}
+              href={c.href}
+              target={c.external ? '_blank' : undefined}
+              rel={c.external ? 'noopener noreferrer' : undefined}
+              className="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/[.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-white/[.06]"
+            >
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                <c.icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-white/45">{c.label}</span>
+                <span className="block text-sm font-semibold text-white [overflow-wrap:anywhere] sm:text-[15px] lg:truncate" title={c.value}>{c.value}</span>
+              </span>
+              <ArrowRight className="ml-auto hidden h-4 w-4 shrink-0 text-white/25 sm:block transition-all group-hover:translate-x-1 group-hover:text-brand" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* main */}
+      <div className="container relative grid gap-12 py-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
-          <div className="relative h-12 w-[180px]">
+          <Link href="/" className="relative block h-12 w-[180px]" aria-label="Trident Glass Services home">
             <Image src="/logo-white.png" alt="Trident Glass Services" fill className="object-contain object-left" sizes="180px" />
+          </Link>
+          <p className="mt-5 max-w-sm leading-relaxed text-white/60">{site.tagline} Residential and commercial glazing across Sydney, with 24/7 emergency call-outs.</p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[.06] px-3 py-1.5 text-xs font-semibold text-white/75">
+              <ShieldCheck className="h-3.5 w-3.5 text-brand" /> AGWA #{site.agwa}
+            </span>
+            <a href={site.nswSupplierUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-white/[.06] px-3 py-1.5 text-xs font-semibold text-white/75 transition-colors hover:bg-brand hover:text-white">
+              <Award className="h-3.5 w-3.5 text-brand" /> NSW Gov. supplier ↗
+            </a>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+              <Clock className="h-3.5 w-3.5" /> Open 24/7
+            </span>
           </div>
-          <p className="mt-6 max-w-sm text-white/60">{site.tagline} Residential and commercial glazing across Sydney, with 24/7 emergency call-outs.</p>
-          <div className="mt-6 flex gap-2">
-            <Social href={site.socials.facebook} label="Facebook" d={icons.facebook} />
-            <Social href={site.socials.instagram} label="Instagram" d={icons.instagram} />
-            <Social href={site.socials.linkedin} label="LinkedIn" d={icons.linkedin} />
-            <Social href={site.socials.x} label="X" d={icons.x} />
-          </div>
-          <div className="mt-8 flex flex-wrap gap-2 text-xs text-white/60">
-            <span className="rounded-full border border-white/15 px-3 py-1.5">AGWA Member #{site.agwa}</span>
-            <a href={site.nswSupplierUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3 py-1.5 transition-colors hover:border-brand hover:text-white">NSW Government Supplier ↗</a>
-            <span className="rounded-full border border-white/15 px-3 py-1.5">ABN {site.abn}</span>
+
+          <div className="mt-7 flex gap-2">
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-white">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>{s.icon}</svg>
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">Services</h3>
-            <ul className="mt-5 grid gap-2.5 text-[15px]">
-              {services.slice(0, 9).map((s) => (
-                <li key={s.slug}>
-                  <a href="/#services" className="link-slide text-white/75">{s.name}</a>
-                </li>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-8 lg:grid-cols-12 lg:gap-8">
+          <div className="col-span-2 lg:col-span-6">
+            <Heading>Services</Heading>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px]">
+              {services.slice(0, 12).map((s) => (
+                <li key={s.slug}><Link href="/#services" className="link-slide text-white/70">{s.name}</Link></li>
               ))}
-              <li><a href="/#services" className="font-semibold text-brand">All services →</a></li>
+              <li className="col-span-2 pt-1">
+                <Link href="/#services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">All {services.length} services <ArrowRight className="h-4 w-4" /></Link>
+              </li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">Quick links</h3>
+          <div className="lg:col-span-3">
+            <Heading>Company</Heading>
             <ul className="mt-5 grid gap-2.5 text-[15px]">
-              {quickLinks.map((l) => (
-                <li key={l.label}><a href={l.href} className="link-slide text-white/75">{l.label}</a></li>
+              {quickLinks.filter((l) => l.label !== 'Privacy Policy').map((l) => (
+                <li key={l.label}><Link href={l.href} className="link-slide text-white/70">{l.label}</Link></li>
               ))}
-              <li><a href="/#areas" className="link-slide text-white/75">Service areas</a></li>
             </ul>
           </div>
-          <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-white/40">Contact</h3>
-            <ul className="mt-5 grid gap-4 text-[15px]">
-              <li><a href={site.phoneHref} className="flex gap-3 text-white hover:text-brand"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{site.phone}<span className="text-white/45">24/7</span></a></li>
-              <li><a href={`mailto:${site.email}`} className="flex gap-3 break-all text-white/75 hover:text-brand"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{site.email}</a></li>
-              <li><a href={site.mapHref} target="_blank" rel="noreferrer" className="flex gap-3 text-white/75 hover:text-brand"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{site.address}</a></li>
-            </ul>
+          <div className="lg:col-span-3">
+            <Heading>Service areas</Heading>
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {suburbs.slice(0, 9).map((s) => (
+                <Link key={s} href="/#areas" className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-white/65 transition-colors hover:border-brand hover:text-white">{s}</Link>
+              ))}
+            </div>
+            <Link href="/#areas" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-all hover:gap-2.5">
+              Check your suburb <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container flex flex-col gap-3 py-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="/#quote" className="hover:text-white">Contact</a>
+
+      {/* bottom bar */}
+      <div className="relative border-t border-white/10">
+        <div className="container flex flex-col gap-4 py-6 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.legalName} · ABN {site.abn}</p>
+          <div className="flex items-center gap-6">
+            <a href={`${site.url}/privacy-policy`} className="hover:text-white">Privacy Policy</a>
+            <Link href="/#quote" className="hover:text-white">Contact</Link>
+            <a href="#top" className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-white/70 transition-colors hover:border-brand hover:bg-brand hover:text-white" aria-label="Back to top">
+              Top <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+            </a>
           </div>
         </div>
+      </div>
+
+      {/* wordmark */}
+      <div className="pointer-events-none relative -mb-[3vw] select-none overflow-hidden" aria-hidden>
+        <p className="text-center font-display text-[19vw] font-black leading-[0.8] tracking-tighter text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,.07)]">TRIDENT</p>
       </div>
     </footer>
   );

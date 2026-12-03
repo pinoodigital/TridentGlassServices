@@ -67,7 +67,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className={`${inter.variable} ${display.variable}`}>
-      <body className={`${inter.variable} ${display.variable} font-sans`}>
+      <body id="top" className={`${inter.variable} ${display.variable} font-sans`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Header />
         <main>{children}</main>

@@ -1,14 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail } from 'lucide-react';
-import { site } from '@/lib/site';
+import { Loader2, Mail } from 'lucide-react';
+import { sendEnquiry } from '@/lib/enquiry';
 import Reveal from './Reveal';
+import Turnstile, { Honeypot, useBotCheck } from './Turnstile';
 
-// Opens the visitor's email app with a subscribe request.
-// Connect to your email marketing tool (e.g. Mailchimp) to collect sign-ups directly.
+// Sends the sign-up to the business inbox via /api/enquiry (falls back to the email app if not configured).
 export default function Newsletter() {
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<'sent' | 'mailto' | 'error' | null>(null);
+  const [busy, setBusy] = useState(false);
+  const bot = useBotCheck();
   return (
     <section className="container pt-20 sm:pt-28">
       <Reveal>
@@ -22,20 +24,37 @@ export default function Newsletter() {
             </div>
           </div>
           {done ? (
-            <p className="relative rounded-2xl bg-white p-5 text-navy/75">Your email app should have opened — press send to finish subscribing.</p>
+            <p className="relative rounded-2xl bg-white p-5 text-navy/75">
+              {done === 'sent' ? 'Thanks — you’re on the list.' : done === 'mailto' ? 'Your email app should have opened — press send to finish subscribing.' : 'Sorry, that didn’t work. Please try again later.'}
+            </p>
           ) : (
             <form
-              className="relative flex flex-col gap-3 sm:flex-row"
-              onSubmit={(e) => {
+              className="relative flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+              onSubmit={async (e) => {
                 e.preventDefault();
-                const email = new FormData(e.currentTarget).get('email');
-                window.location.href = `mailto:${site.email}?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent(`Please add ${email} to the Trident Glass newsletter.`)}`;
-                setDone(true);
+                if (busy || !bot.ready) return;
+                const f = new FormData(e.currentTarget);
+                const email = String(f.get('email') ?? '').trim();
+                setBusy(true);
+                const r = await sendEnquiry({
+                  subject: 'Newsletter subscription',
+                  fields: [['Email', email], ['Request', 'Please add this address to the Trident Glass newsletter.']],
+                  replyTo: email,
+                  token: bot.token,
+                  hp: String(f.get('company_website') ?? ''),
+                  openedAt: bot.openedAt,
+                });
+                setBusy(false);
+                setDone(r.status);
               }}
             >
+              <Honeypot />
               <label htmlFor="news-email" className="sr-only">Email address</label>
               <input id="news-email" name="email" type="email" required placeholder="Your email address" className="min-w-0 flex-1 rounded-full border border-navy/10 bg-white px-5 py-3.5 text-navy outline-none placeholder:text-navy/35 focus:border-brand focus:ring-4 focus:ring-brand/15" />
-              <button className="btn-primary">Subscribe</button>
+              <button disabled={busy || !bot.ready} className="btn-primary disabled:opacity-70">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Subscribe'}</button>
+              <div className="w-full">
+                <Turnstile onToken={bot.setToken} resetKey={bot.resetKey} />
+              </div>
             </form>
           )}
         </div>

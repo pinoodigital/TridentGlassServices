@@ -1,9 +1,11 @@
 'use client';
 
-import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, MessageSquareReply, PenLine, Quote, Star } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, PenLine, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { Review, ReviewData } from '@/lib/reviews';
+
+const DURATION = 7000;
 
 export function GoogleG({ className = 'h-5 w-5' }: { className?: string }) {
   return (
@@ -16,11 +18,19 @@ export function GoogleG({ className = 'h-5 w-5' }: { className?: string }) {
   );
 }
 
-function Stars({ n, className = 'h-4 w-4' }: { n: number; className?: string }) {
+function Stars({ n, className = 'h-4 w-4', animate = false }: { n: number; className?: string; animate?: boolean }) {
   return (
     <span className="flex gap-0.5" aria-label={`${n} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} className={`${className} ${i <= Math.round(n) ? 'fill-[#FBBC04] text-[#FBBC04]' : 'fill-navy/10 text-navy/10'}`} />
+        <motion.span
+          key={i}
+          initial={animate ? { scale: 0, rotate: -45 } : false}
+          whileInView={animate ? { scale: 1, rotate: 0 } : undefined}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 + i * 0.08, type: 'spring', stiffness: 380, damping: 14 }}
+        >
+          <Star className={`${className} ${i <= Math.round(n) ? 'fill-[#FBBC04] text-[#FBBC04]' : 'fill-navy/10 text-navy/10'}`} />
+        </motion.span>
       ))}
     </span>
   );
@@ -28,141 +38,192 @@ function Stars({ n, className = 'h-4 w-4' }: { n: number; className?: string }) 
 
 const palette = ['bg-[#1a73e8]', 'bg-[#e8710a]', 'bg-[#188038]', 'bg-[#a142f4]', 'bg-[#d93025]', 'bg-[#12b5cb]', 'bg-navy'];
 
-function Avatar({ r }: { r: Review }) {
+function Avatar({ r, size = 'h-11 w-11 text-lg', ring = '' }: { r: Review; size?: string; ring?: string }) {
   const [broken, setBroken] = useState(false);
   if (r.photo && !broken)
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={r.photo} alt="" referrerPolicy="no-referrer" loading="lazy" onError={() => setBroken(true)} className="h-11 w-11 shrink-0 rounded-full object-cover" />;
+    return <img src={r.photo} alt="" referrerPolicy="no-referrer" loading="lazy" onError={() => setBroken(true)} className={`${size} ${ring} shrink-0 rounded-full bg-white object-cover`} />;
   const c = palette[(r.author.charCodeAt(0) || 0) % palette.length];
-  return <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full font-display text-lg font-bold text-white ${c}`}>{r.author.charAt(0).toUpperCase()}</span>;
+  return <span className={`${size} ${ring} ${c} grid shrink-0 place-items-center rounded-full font-display font-bold text-white`}>{r.author.charAt(0).toUpperCase()}</span>;
 }
 
-function ReviewCard({ r }: { r: Review }) {
-  const [open, setOpen] = useState(false);
-  const long = r.text.length > 220;
-  return (
-    <article className="group relative flex w-[300px] shrink-0 flex-col rounded-3xl bg-white p-6 shadow-[0_20px_50px_-30px_rgba(0,23,54,.35)] ring-1 ring-navy/[.06] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,23,54,.45)] hover:ring-brand/30 sm:w-[360px]">
-      <Quote className="absolute right-5 top-5 h-8 w-8 fill-brand/10 text-transparent transition-colors group-hover:fill-brand/20" />
-      <header className="flex items-center gap-3 pr-8">
-        <Avatar r={r} />
-        <div className="min-w-0">
-          {r.authorUrl ? (
-            <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="block truncate font-display font-bold text-navy hover:text-brand">{r.author}</a>
-          ) : (
-            <p className="truncate font-display font-bold text-navy">{r.author}</p>
-          )}
-          {r.relative && <p className="text-xs text-navy/45">{r.relative}</p>}
-        </div>
-      </header>
-      <div className="mt-4 flex items-center gap-2">
-        <Stars n={r.rating} />
-        <GoogleG className="ml-auto h-4 w-4" />
-      </div>
-      <p className={`mt-3 whitespace-pre-line text-[15px] leading-relaxed text-navy/75 ${open ? '' : 'line-clamp-5'}`}>{r.text}</p>
-      {long && (
-        <button onClick={() => setOpen((v) => !v)} className="mt-2 self-start text-sm font-semibold text-brand hover:underline">
-          {open ? 'Show less' : 'Read more'}
-        </button>
-      )}
-      {r.reply && open && (
-        <div className="mt-4 rounded-2xl bg-sand p-3.5 text-sm text-navy/70">
-          <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-navy/50"><MessageSquareReply className="h-3.5 w-3.5 text-brand" /> Reply from Trident</p>
-          <p className="line-clamp-4">{r.reply}</p>
-        </div>
-      )}
-    </article>
-  );
-}
-
-function Row({ items, reverse, still }: { items: Review[]; reverse?: boolean; still: boolean }) {
-  if (still)
-    return (
-      <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-8 [scrollbar-width:none]">
-        {items.map((r) => <div key={r.id} className="snap-start">{<ReviewCard r={r} />}</div>)}
-      </div>
-    );
-  const loop = items.length < 6 ? [...items, ...items, ...items] : items;
-  const dur = Math.max(40, loop.length * 9);
-  return (
-    <div className="group/row relative">
-      <div
-        className="flex w-max items-start gap-4 py-3 hover:[animation-play-state:paused] group-hover/row:[animation-play-state:paused]"
-        style={{ animation: `marquee ${dur}s linear infinite${reverse ? ' reverse' : ''}` }}
-      >
-        {[...loop, ...loop].map((r, i) => <ReviewCard key={`${r.id}-${i}`} r={r} />)}
-      </div>
-    </div>
-  );
-}
+// Google sometimes includes star characters typed by the reviewer — drop them from the quote.
+const tidy = (t: string) => t.replace(/[☆★⭐]+/g, '').replace(/^\s*[-–—:]\s*/, '').trim();
 
 export default function ReviewsShowcase({ data, className = '' }: { data: ReviewData; className?: string }) {
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { margin: '-120px' });
   const { reviews } = data;
-  const two = reviews.length >= 8;
-  const rowA = two ? reviews.filter((_, i) => i % 2 === 0) : reviews;
-  const rowB = two ? reviews.filter((_, i) => i % 2 === 1) : [];
+  const [i, setI] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [hold, setHold] = useState(false);
+  const [open, setOpen] = useState(false);
+  const running = inView && !hold && !open && !reduce && reviews.length > 1;
+
+  useEffect(() => {
+    if (!running) return;
+    const t = setTimeout(() => go(1), DURATION);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, running]);
+
+  function go(d: number, to?: number) {
+    setOpen(false);
+    setDir(d);
+    setI((cur) => (to ?? (cur + d + reviews.length) % reviews.length));
+  }
+
+  const r = reviews[i];
+  const text = r ? tidy(r.text) : '';
+  const long = text.length > 260;
 
   return (
     <section id="reviews" ref={ref} className={`relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-28 ${className}`}>
-      <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand/[.07] blur-[100px]" />
+      {/* backdrop */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,rgba(252,110,8,.08),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(0,23,54,.05),transparent_40%)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-[.35] [background-image:radial-gradient(rgba(0,23,54,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,transparent,#000_30%,#000_70%,transparent)]" />
 
-      <div className="container relative grid items-end gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+      <div className={`container relative grid items-center gap-12 lg:gap-16 ${r ? 'lg:grid-cols-12' : ''}`}>
+        {/* summary */}
+        <div className={r ? 'lg:col-span-5' : 'mx-auto max-w-2xl text-center'}>
           <span className="eyebrow">Google reviews</span>
           <h2 className="h-section mt-4 [text-wrap:balance]">
-            Sydney rates us <span className="text-brand">{data.rating.toFixed(1)} stars.</span>
+            Rated <span className="text-brand">{data.rating.toFixed(1)}&nbsp;stars</span> by&nbsp;Sydney.
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-navy/65">
-            {reviews.length
-              ? 'Real reviews from homeowners, businesses and property managers — straight from our Google Business Profile.'
-              : `See what ${data.total}+ homeowners, businesses and property managers say about us on Google.`}
-          </p>
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
-        >
-          <div className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white shadow-[0_40px_80px_-35px_rgba(0,23,54,.6)] sm:p-7">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/30 blur-3xl" />
-            <div className="relative flex items-center gap-5">
-              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white"><GoogleG className="h-9 w-9" /></span>
-              <div>
-                <p className="flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-black leading-none">{data.rating.toFixed(1)}</span>
-                  <span className="text-sm text-white/60">/ 5</span>
-                </p>
-                <div className="mt-2 flex items-center gap-2">
-                  <Stars n={data.rating} className="h-4 w-4" />
-                  <span className="text-sm text-white/70">{data.total} reviews</span>
-                </div>
-              </div>
-            </div>
-            <div className="relative mt-6 grid grid-cols-2 gap-2">
-              <a href={data.readUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-3 text-[13px] font-bold sm:px-4 sm:text-sm text-navy transition-colors hover:bg-sand">
-                Read on Google <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a href={data.writeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3 py-3 text-[13px] font-bold sm:px-4 sm:text-sm text-white transition-colors hover:bg-[#e5600a]">
-                <PenLine className="h-4 w-4" /> Write a review
-              </a>
+          <div className={`mt-8 flex items-center gap-5 ${r ? '' : 'justify-center'}`}>
+            <p className="font-display text-7xl font-black leading-none tracking-tighter text-navy sm:text-8xl">{data.rating.toFixed(1)}</p>
+            <div>
+              <Stars n={data.rating} className="h-5 w-5 sm:h-6 sm:w-6" animate={!reduce} />
+              <p className="mt-2 flex items-center gap-1.5 text-sm text-navy/60">
+                <GoogleG className="h-4 w-4" /> Based on <span className="font-semibold text-navy">{data.total} reviews</span>
+              </p>
             </div>
           </div>
-        </motion.div>
+
+          {reviews.length > 0 && (
+            <div className="mt-7 flex items-center gap-4">
+              <div className="flex -space-x-3">
+                {reviews.slice(0, 5).map((x) => (
+                  <Avatar key={x.id} r={x} size="h-10 w-10 text-sm" ring="ring-[3px] ring-white" />
+                ))}
+                {data.total > 5 && (
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-navy text-[11px] font-bold text-white ring-[3px] ring-white">+{data.total - 5}</span>
+                )}
+              </div>
+              <p className="text-sm leading-snug text-navy/60">Homeowners, businesses &amp;<br />property managers</p>
+            </div>
+          )}
+
+          <div className={`mt-8 flex flex-col gap-3 sm:flex-row ${r ? '' : 'justify-center'}`}>
+            <a href={data.writeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !py-3.5">
+              <PenLine className="h-4 w-4" /> Write a review
+            </a>
+            <a href={data.readUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !py-3.5">
+              Read all on Google <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* spotlight */}
+        {r && (
+          <div className="relative lg:col-span-7" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+            {/* stacked cards behind */}
+            <div className="absolute inset-0 translate-x-3 translate-y-3 rotate-[2.5deg] rounded-[2rem] bg-brand/15 sm:translate-x-5 sm:translate-y-5" aria-hidden />
+            <div className="absolute inset-0 -rotate-[1.5deg] rounded-[2rem] bg-navy/[.06]" aria-hidden />
+
+            <div className="relative overflow-hidden rounded-[2rem] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,23,54,.45)] ring-1 ring-navy/[.06] sm:p-10">
+              <svg viewBox="0 0 64 48" className="absolute -right-2 -top-3 h-32 w-40 fill-brand/[.07]" aria-hidden>
+                <path d="M0 48V28C0 12 8 2 24 0l2 6C17 9 13 15 13 22h11v26H0zm38 0V28C38 12 46 2 62 0l2 6c-9 3-13 9-13 16h11v26H38z" />
+              </svg>
+
+              <div className="relative flex items-center gap-3">
+                <Stars n={r.rating} />
+                <span className="whitespace-nowrap text-sm text-navy/45">{r.relative}</span>
+                <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1.5 text-xs font-semibold text-navy/70">
+                  <GoogleG className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Google review</span>
+                </span>
+              </div>
+
+              <div className="relative mt-6 min-h-[18rem] sm:min-h-[17rem]">
+                <AnimatePresence mode="wait" custom={dir} initial={false}>
+                  <motion.div
+                    key={r.id}
+                    custom={dir}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir * 40, filter: 'blur(6px)' }}
+                    animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -40, filter: 'blur(6px)' }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <blockquote className={`whitespace-pre-line font-display text-lg font-medium leading-relaxed text-navy sm:text-[1.35rem] sm:leading-[1.6] ${open ? '' : 'line-clamp-6 sm:line-clamp-5'}`}>
+                      “{text}”
+                    </blockquote>
+                    {long && (
+                      <button onClick={() => setOpen((v) => !v)} className="mt-3 text-sm font-semibold text-brand hover:underline">
+                        {open ? 'Show less' : 'Read full review'}
+                      </button>
+                    )}
+                    <div className="mt-7 flex items-center gap-3.5">
+                      <Avatar r={r} size="h-12 w-12 text-lg" />
+                      <div className="min-w-0">
+                        {r.authorUrl ? (
+                          <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="block truncate font-display text-lg font-bold text-navy hover:text-brand">{r.author}</a>
+                        ) : (
+                          <p className="truncate font-display text-lg font-bold text-navy">{r.author}</p>
+                        )}
+                        <p className="text-sm text-navy/50">Reviewed on Google</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* controls */}
+              {reviews.length > 1 && (
+                <div className="relative mt-8 flex items-center gap-4 border-t border-navy/10 pt-6">
+                  <div className="flex -space-x-2 sm:space-x-1.5 sm:-space-x-0">
+                    {reviews.map((x, k) => (
+                      <button
+                        key={x.id}
+                        onClick={() => go(k > i ? 1 : -1, k)}
+                        aria-label={`Show review by ${x.author}`}
+                        className={`relative rounded-full transition-all duration-300 ${k === i ? 'z-10 scale-110' : 'opacity-50 grayscale hover:opacity-100 hover:grayscale-0'}`}
+                      >
+                        <Avatar r={x} size="h-9 w-9 text-sm" ring={k === i ? 'ring-2 ring-brand ring-offset-2' : 'ring-2 ring-white'} />
+                      </button>
+                    ))}
+                  </div>
+                  <span className="ml-auto font-display text-sm font-bold tabular-nums text-navy/40">
+                    <span className="text-navy">{String(i + 1).padStart(2, '0')}</span> / {String(reviews.length).padStart(2, '0')}
+                  </span>
+                  <div className="flex gap-2">
+                    <button onClick={() => go(-1)} aria-label="Previous review" className="grid h-11 w-11 place-items-center rounded-full border border-navy/15 text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white">
+                      <ArrowLeft className="h-4 w-4" />
+                    </button>
+                    <button onClick={() => go(1)} aria-label="Next review" className="grid h-11 w-11 place-items-center rounded-full bg-brand text-white shadow-[0_10px_24px_-8px_rgba(252,110,8,.7)] transition-transform hover:scale-105">
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                  {/* progress */}
+                  <span className="absolute -top-px left-0 right-0 h-0.5 overflow-hidden">
+                    <motion.span
+                      key={`${i}-${running}`}
+                      className="block h-full bg-brand"
+                      initial={{ width: running ? '0%' : '100%' }}
+                      animate={{ width: '100%' }}
+                      transition={{ duration: running ? DURATION / 1000 : 0, ease: 'linear' }}
+                    />
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
-      {reviews.length > 0 && (
-        <div className="relative mt-14 space-y-2 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-          <Row items={rowA} still={!!reduce} />
-          {two && <Row items={rowB} reverse still={!!reduce} />}
-        </div>
-      )}
-
       {data.source !== 'snapshot' && (
-        <p className="container relative mt-8 flex items-center justify-center gap-1.5 text-xs text-navy/40">
+        <p className="container relative mt-14 flex items-center justify-center gap-1.5 text-xs text-navy/40">
           Reviews from <GoogleG className="h-3.5 w-3.5" /> Google · updated automatically
         </p>
       )}

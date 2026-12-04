@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { site } from '@/lib/site';
 import { findPlaces, getReviews } from '@/lib/reviews';
 
 // Quick health check for the Google reviews connection: open /api/reviews-status in a browser.
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
     reviewsReturned: d.reviews.length,
     error: d.error ?? null,
     placesKeySet: Boolean(process.env.GOOGLE_PLACES_API_KEY?.trim()),
-    placeIdSet: Boolean(process.env.GOOGLE_PLACE_ID?.trim()),
-    placeIdLooksRight: /^ChIJ/.test(process.env.GOOGLE_PLACE_ID?.trim() ?? ''),
+    placeIdFromVercel: Boolean(process.env.GOOGLE_PLACE_ID?.trim()),
+    placeIdInUse: process.env.GOOGLE_PLACE_ID?.trim().split(/\s+/)[0] || site.googlePlaceId,
   });
 }

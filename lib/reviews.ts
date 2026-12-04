@@ -42,7 +42,7 @@ const STARS: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE:
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 // A Place ID is one word — ignore anything pasted after it (e.g. an address).
-const placeIdEnv = () => env('GOOGLE_PLACE_ID')?.split(/\s+/)[0];
+const placeIdEnv = () => env('GOOGLE_PLACE_ID')?.split(/\s+/)[0] || site.googlePlaceId;
 
 function links() {
   const placeId = placeIdEnv();

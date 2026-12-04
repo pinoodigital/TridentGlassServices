@@ -11,6 +11,8 @@ import { serviceDetails } from '@/lib/serviceDetails';
 import { iconFor } from '@/lib/serviceIcons';
 import { serviceHref, services, site } from '@/lib/site';
 
+export const revalidate = 21600; // refresh Google reviews every 6 hours
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }

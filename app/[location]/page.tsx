@@ -11,6 +11,8 @@ import { CtaBand, PageHero, SectionHeading } from '@/components/ui';
 import { iconFor } from '@/lib/serviceIcons';
 import { hq, kmBetween, locationHref, locations, serviceHref, services, site } from '@/lib/site';
 
+export const revalidate = 21600; // refresh Google reviews every 6 hours
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {

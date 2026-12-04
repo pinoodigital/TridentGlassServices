@@ -32,6 +32,8 @@ function Marquee() {
 
 
 
+export const revalidate = 21600; // refresh Google reviews every 6 hours
+
 export default function Home() {
   return (
     <>

@@ -34,6 +34,7 @@ export type ReviewData = {
   reviews: Review[];
   readUrl: string;
   writeUrl: string;
+  error?: string;
 };
 
 const REVALIDATE = 60 * 60 * 6;
@@ -56,7 +57,7 @@ function cleanText(t = '') {
   return t.split('(Translated by Google)')[0].trim();
 }
 
-async function fromBusinessProfile(): Promise<ReviewData | null> {
+async function fromBusinessProfile(fresh = false): Promise<ReviewData | null> {
   const [id, secret, refresh, account, location] = ['GBP_CLIENT_ID', 'GBP_CLIENT_SECRET', 'GBP_REFRESH_TOKEN', 'GBP_ACCOUNT_ID', 'GBP_LOCATION_ID'].map(env);
   if (!id || !secret || !refresh || !account || !location) return null;
 
@@ -64,7 +65,7 @@ async function fromBusinessProfile(): Promise<ReviewData | null> {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: 'refresh_token' }),
-    next: { revalidate: 60 * 50 },
+    ...(fresh ? { cache: 'no-store' as const } : { next: { revalidate: 60 * 50 } }),
   });
   if (!tokenRes.ok) throw new Error(`GBP token ${tokenRes.status}`);
   const { access_token } = (await tokenRes.json()) as { access_token: string };
@@ -86,7 +87,7 @@ async function fromBusinessProfile(): Promise<ReviewData | null> {
     url.searchParams.set('pageSize', '50');
     url.searchParams.set('orderBy', 'updateTime desc');
     if (pageToken) url.searchParams.set('pageToken', pageToken);
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${access_token}` }, next: { revalidate: REVALIDATE } });
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${access_token}` }, ...(fresh ? { cache: 'no-store' as const } : { next: { revalidate: REVALIDATE } }) });
     if (!res.ok) throw new Error(`GBP reviews ${res.status}`);
     const j = (await res.json()) as { reviews?: GbpReview[]; averageRating?: number; totalReviewCount?: number; nextPageToken?: string };
     all.push(...(j.reviews ?? []));
@@ -113,15 +114,22 @@ async function fromBusinessProfile(): Promise<ReviewData | null> {
   };
 }
 
-async function fromPlaces(): Promise<ReviewData | null> {
+async function fromPlaces(fresh = false): Promise<ReviewData | null> {
   const key = env('GOOGLE_PLACES_API_KEY');
   const placeId = env('GOOGLE_PLACE_ID');
   if (!key || !placeId) return null;
   const res = await fetch(`https://places.googleapis.com/v1/places/${placeId}?languageCode=en`, {
     headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri' },
-    next: { revalidate: REVALIDATE },
+    ...(fresh ? { cache: 'no-store' as const } : { next: { revalidate: REVALIDATE } }),
   });
-  if (!res.ok) throw new Error(`Places ${res.status}`);
+  if (!res.ok) {
+    // Google explains the problem in the body (API not enabled, billing off, key restricted, bad Place ID…)
+    let msg = '';
+    try {
+      msg = ((await res.json()) as { error?: { message?: string } }).error?.message ?? '';
+    } catch {}
+    throw new Error(`Places ${res.status}${msg ? `: ${msg}` : ''}`);
+  }
   type PlaceReview = {
     name: string;
     rating?: number;
@@ -150,14 +158,16 @@ async function fromPlaces(): Promise<ReviewData | null> {
   };
 }
 
-export async function getReviews(): Promise<ReviewData> {
+export async function getReviews({ fresh = false } = {}): Promise<ReviewData> {
+  let error: string | undefined;
   for (const load of [fromBusinessProfile, fromPlaces]) {
     try {
-      const d = await load();
+      const d = await load(fresh);
       if (d) return { ...d, reviews: d.reviews.filter((r) => r.text) };
     } catch (e) {
-      console.error('[reviews]', (e as Error).message);
+      error = (e as Error).message;
+      console.error('[reviews]', error);
     }
   }
-  return { source: 'snapshot', rating: Number(site.rating), total: site.reviewCount, reviews: [], ...links() };
+  return { source: 'snapshot', rating: Number(site.rating), total: site.reviewCount, reviews: [], ...links(), error };
 }

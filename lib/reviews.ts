@@ -41,9 +41,11 @@ const REVALIDATE = 60 * 60 * 6;
 const STARS: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
+// A Place ID is one word — ignore anything pasted after it (e.g. an address).
+const placeIdEnv = () => env('GOOGLE_PLACE_ID')?.split(/\s+/)[0];
 
 function links() {
-  const placeId = env('GOOGLE_PLACE_ID');
+  const placeId = placeIdEnv();
   return {
     readUrl: placeId ? `https://search.google.com/local/reviews?placeid=${placeId}` : site.googleReviewsUrl,
     writeUrl: placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : site.googleReviewsUrl,
@@ -116,7 +118,7 @@ async function fromBusinessProfile(fresh = false): Promise<ReviewData | null> {
 
 async function fromPlaces(fresh = false): Promise<ReviewData | null> {
   const key = env('GOOGLE_PLACES_API_KEY');
-  const placeId = env('GOOGLE_PLACE_ID');
+  const placeId = placeIdEnv();
   if (!key || !placeId) return null;
   const res = await fetch(`https://places.googleapis.com/v1/places/${placeId}?languageCode=en`, {
     headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews,googleMapsUri' },

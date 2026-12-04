@@ -28,12 +28,13 @@ export default function QuoteForm({ dark = false }: { dark?: boolean }) {
     window.addEventListener('tg:prefill', onPrefill);
     return () => window.removeEventListener('tg:prefill', onPrefill);
   }, []);
-  const field = `w-full rounded-2xl border px-4 py-3.5 text-[15px] outline-none transition focus:ring-4 ${
+  const field = `w-full rounded-xl border px-3.5 py-2.5 text-[15px] outline-none transition focus:ring-4 ${
     dark
       ? 'border-white/15 bg-white/10 text-white placeholder:text-white/40 focus:border-brand focus:ring-brand/20'
       : 'border-navy/10 bg-white text-navy placeholder:text-navy/35 focus:border-brand focus:ring-brand/15'
   }`;
-  const label = `mb-2 block text-sm font-semibold ${dark ? 'text-white/80' : 'text-navy/80'}`;
+  const label = `mb-1.5 block text-[13px] font-semibold ${dark ? 'text-white/75' : 'text-navy/75'}`;
+  const opt = `font-normal ${dark ? 'text-white/40' : 'text-navy/40'}`;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -80,7 +81,7 @@ export default function QuoteForm({ dark = false }: { dark?: boolean }) {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="relative grid gap-4 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} className="relative grid gap-x-3 gap-y-3.5 grid-cols-2">
       <Honeypot />
       <div>
         <label htmlFor="name" className={label}>Name</label>
@@ -88,42 +89,52 @@ export default function QuoteForm({ dark = false }: { dark?: boolean }) {
       </div>
       <div>
         <label htmlFor="phone" className={label}>Phone</label>
-        <input id="phone" name="phone" required type="tel" autoComplete="tel" placeholder="04xx xxx xxx" className={field} />
+        <input id="phone" name="phone" required type="tel" inputMode="tel" autoComplete="tel" placeholder="04xx xxx xxx" className={field} />
       </div>
       <div>
-        <label htmlFor="email" className={label}>Email</label>
-        <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" className={field} />
+        <label htmlFor="email" className={label}>Email <span className={opt}>(optional)</span></label>
+        <input id="email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" className={field} />
       </div>
       <div>
         <label htmlFor="suburb" className={label}>Suburb</label>
-        <input id="suburb" name="suburb" placeholder="e.g. Parramatta" className={field} />
+        <input id="suburb" name="suburb" autoComplete="address-level2" placeholder="e.g. Parramatta" className={field} />
       </div>
-      <div className="sm:col-span-2">
+      <div className="col-span-2">
         <label htmlFor="service" className={label}>What do you need?</label>
-        <select id="service" name="service" className={field} defaultValue="Glass Repairs">
+        <select id="service" name="service" className={`${field} cursor-pointer`} defaultValue="Glass Repairs">
           {services.map((s) => <option key={s.slug} className="text-navy">{s.name}</option>)}
           <option className="text-navy">Something else</option>
         </select>
       </div>
-      <div className="sm:col-span-2">
-        <label htmlFor="message" className={label}>Details</label>
-        <textarea id="message" name="message" rows={4} placeholder="Tell us about the job — sizes, glass type, what happened…" className={field} />
+      <div className="col-span-2">
+        <label htmlFor="message" className={label}>Details <span className={opt}>(optional)</span></label>
+        <textarea id="message" name="message" rows={2} placeholder="Sizes, glass type, what happened…" className={`${field} min-h-[4.5rem] resize-y`} />
       </div>
-      <label className={`flex cursor-pointer items-center gap-3 text-sm sm:col-span-2 ${dark ? 'text-white/80' : 'text-navy/75'}`}>
-        <input type="checkbox" name="urgent" className="h-5 w-5 rounded accent-brand" /> This is urgent (broken or unsafe glass)
+
+      {/* urgent toggle */}
+      <label className={`group flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm transition col-span-2 ${dark ? 'border-white/10 text-white/80 has-[:checked]:border-brand has-[:checked]:bg-brand/15' : 'border-navy/10 text-navy/75 has-[:checked]:border-brand has-[:checked]:bg-brand/10'}`}>
+        <input type="checkbox" name="urgent" className="peer sr-only" />
+        <span className={`relative h-5 w-9 shrink-0 rounded-full transition-colors peer-checked:bg-brand ${dark ? 'bg-white/20' : 'bg-navy/15'} after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4`} />
+        <span><span className="font-semibold">Urgent</span> — broken<span className="hidden sm:inline"> or unsafe</span> glass</span>
+        <span className="ml-auto hidden text-xs font-semibold text-brand group-has-[:checked]:inline">We’ll call first</span>
       </label>
-      <div className="sm:col-span-2">
+
+      <div className="empty:hidden col-span-2">
         <Turnstile onToken={bot.setToken} dark={dark} resetKey={bot.resetKey} />
       </div>
       {error && (
-        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500 sm:col-span-2">
+        <p role="alert" className="flex items-center gap-2 rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-500 col-span-2">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </p>
       )}
-      <button type="submit" disabled={busy || !bot.ready} className="btn-primary !py-4 text-base disabled:cursor-wait disabled:opacity-70 sm:col-span-2">
+      <button type="submit" disabled={busy || !bot.ready} className="btn-primary mt-1 !py-3.5 text-base disabled:cursor-wait disabled:opacity-70 col-span-2">
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {busy ? 'Sending…' : bot.ready ? 'Request my free quote' : 'Checking…'}
       </button>
-      <p className={`text-center text-xs sm:col-span-2 ${dark ? 'text-white/45' : 'text-navy/45'}`}>We usually respond within 24 hours. For emergencies call {site.phone}.</p>
+      <p className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs col-span-2 ${dark ? 'text-white/45' : 'text-navy/45'}`}>
+        <span>✓ Free, no obligation</span>
+        <span>✓ Reply within 24 hours</span>
+        <span>✓ Emergencies: <a href={site.phoneHref} className="font-semibold text-brand hover:underline">{site.phone}</a></span>
+      </p>
     </form>
   );
 }

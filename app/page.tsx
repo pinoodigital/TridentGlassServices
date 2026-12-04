@@ -155,12 +155,12 @@ export default function Home() {
             </div>
           </div>
           <Reveal className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-[2rem] bg-navy p-6 shadow-glass sm:p-10">
+            <div className="relative overflow-hidden rounded-[2rem] bg-navy p-6 shadow-glass sm:p-8">
               <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
               <div className="relative">
                 <span className="eyebrow">Free quote</span>
-                <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">Tell us about your job.</h2>
-                <p className="mb-8 mt-2 text-white/60">We usually respond within 24 hours — or call {site.phone} any time.</p>
+                <h2 className="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">Tell us about your job.</h2>
+                <p className="mb-6 mt-1.5 text-sm text-white/60">Takes 30 seconds. We’ll get back to you with a free quote.</p>
                 <QuoteForm dark />
               </div>
             </div>

@@ -76,24 +76,24 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
 
   const r = reviews[i];
   const text = r ? tidy(r.text) : '';
-  const long = text.length > 260;
+  const long = text.length > 220;
 
   return (
-    <section id="reviews" ref={ref} className={`relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-28 ${className}`}>
+    <section id="reviews" ref={ref} className={`relative scroll-mt-20 overflow-hidden bg-white py-16 sm:py-20 ${className}`}>
       {/* backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,rgba(252,110,8,.08),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(0,23,54,.05),transparent_40%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[.35] [background-image:radial-gradient(rgba(0,23,54,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,transparent,#000_30%,#000_70%,transparent)]" />
 
-      <div className={`container relative grid items-center gap-12 lg:gap-16 ${r ? 'lg:grid-cols-12' : ''}`}>
+      <div className={`container relative grid items-center gap-10 lg:gap-14 ${r ? 'lg:grid-cols-12' : ''}`}>
         {/* summary */}
         <div className={r ? 'lg:col-span-5' : 'mx-auto max-w-2xl text-center'}>
           <span className="eyebrow">Google reviews</span>
-          <h2 className="h-section mt-4 [text-wrap:balance]">
-            Rated <span className="text-brand">{data.rating.toFixed(1)}&nbsp;stars</span> by&nbsp;Sydney.
+          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-navy [text-wrap:balance] sm:text-4xl">
+            What Sydney says <span className="text-brand">about&nbsp;us.</span>
           </h2>
 
-          <div className={`mt-8 flex items-center gap-5 ${r ? '' : 'justify-center'}`}>
-            <p className="font-display text-7xl font-black leading-none tracking-tighter text-navy sm:text-8xl">{data.rating.toFixed(1)}</p>
+          <div className={`mt-6 inline-flex items-center gap-4 rounded-2xl bg-sand/70 px-5 py-4 ring-1 ring-navy/5 ${r ? '' : 'justify-center'}`}>
+            <p className="font-display text-5xl font-black leading-none tracking-tighter text-navy sm:text-6xl">{data.rating.toFixed(1)}</p>
             <div>
               <Stars n={data.rating} className="h-5 w-5 sm:h-6 sm:w-6" animate={!reduce} />
               <p className="mt-2 flex items-center gap-1.5 text-sm text-navy/60">
@@ -103,8 +103,8 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
           </div>
 
           {reviews.length > 0 && (
-            <div className="mt-7 flex items-center gap-4">
-              <div className="flex -space-x-3">
+            <div className={`mt-6 flex items-center gap-4 ${r ? '' : 'justify-center'}`}>
+              <div className="flex -space-x-2.5">
                 {reviews.slice(0, 5).map((x) => (
                   <Avatar key={x.id} r={x} size="h-10 w-10 text-sm" ring="ring-[3px] ring-white" />
                 ))}
@@ -116,24 +116,37 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
             </div>
           )}
 
-          <div className={`mt-8 flex flex-col gap-3 sm:flex-row ${r ? '' : 'justify-center'}`}>
-            <a href={data.writeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !py-3.5">
+          <div className={`mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 ${r ? '' : 'justify-center'}`}>
+            <a href={data.writeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !px-3 !py-3.5 !text-sm sm:!px-6 sm:!text-base">
               <PenLine className="h-4 w-4" /> Write a review
             </a>
-            <a href={data.readUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !py-3.5">
-              Read all on Google <ArrowUpRight className="h-4 w-4" />
+            <a href={data.readUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !px-3 !py-3.5 !text-sm sm:!px-6 sm:!text-base">
+              <span className="sm:hidden">All reviews</span><span className="hidden sm:inline">Read all on Google</span> <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>
 
         {/* spotlight */}
         {r && (
-          <div className="relative lg:col-span-7" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+          <div
+            className="relative outline-none lg:col-span-7"
+            tabIndex={0}
+            aria-roledescription="carousel"
+            aria-label="Google reviews"
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight') go(1);
+              if (e.key === 'ArrowLeft') go(-1);
+            }}
+            onMouseEnter={() => setHold(true)}
+            onMouseLeave={() => setHold(false)}
+            onFocus={() => setHold(true)}
+            onBlur={() => setHold(false)}
+          >
             {/* stacked cards behind */}
             <div className="absolute inset-0 translate-x-3 translate-y-3 rotate-[2.5deg] rounded-[2rem] bg-brand/15 sm:translate-x-5 sm:translate-y-5" aria-hidden />
             <div className="absolute inset-0 -rotate-[1.5deg] rounded-[2rem] bg-navy/[.06]" aria-hidden />
 
-            <div className="relative overflow-hidden rounded-[2rem] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,23,54,.45)] ring-1 ring-navy/[.06] sm:p-10">
+            <div className="relative overflow-hidden rounded-[2rem] bg-white p-6 shadow-[0_50px_100px_-40px_rgba(0,23,54,.45)] ring-1 ring-navy/[.06] sm:p-8">
               <svg viewBox="0 0 64 48" className="absolute -right-2 -top-3 h-32 w-40 fill-brand/[.07]" aria-hidden>
                 <path d="M0 48V28C0 12 8 2 24 0l2 6C17 9 13 15 13 22h11v26H0zm38 0V28C38 12 46 2 62 0l2 6c-9 3-13 9-13 16h11v26H38z" />
               </svg>
@@ -146,7 +159,7 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
                 </span>
               </div>
 
-              <div className="relative mt-6 min-h-[18rem] sm:min-h-[17rem]">
+              <div className="relative mt-5 min-h-[13rem] touch-pan-y sm:min-h-[13.5rem]">
                 <AnimatePresence mode="wait" custom={dir} initial={false}>
                   <motion.div
                     key={r.id}
@@ -155,8 +168,16 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
                     animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                     exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -40, filter: 'blur(6px)' }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    drag={reviews.length > 1 ? 'x' : false}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.25}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -60) go(1);
+                      else if (info.offset.x > 60) go(-1);
+                    }}
+                    className="cursor-grab active:cursor-grabbing"
                   >
-                    <blockquote className={`whitespace-pre-line font-display text-lg font-medium leading-relaxed text-navy sm:text-[1.35rem] sm:leading-[1.6] ${open ? '' : 'line-clamp-6 sm:line-clamp-5'}`}>
+                    <blockquote className={`whitespace-pre-line font-display text-lg font-medium leading-relaxed text-navy sm:text-[1.2rem] sm:leading-[1.65] ${open ? '' : 'line-clamp-5 sm:line-clamp-4'}`}>
                       “{text}”
                     </blockquote>
                     {long && (
@@ -164,8 +185,8 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
                         {open ? 'Show less' : 'Read full review'}
                       </button>
                     )}
-                    <div className="mt-7 flex items-center gap-3.5">
-                      <Avatar r={r} size="h-12 w-12 text-lg" />
+                    <div className="mt-5 flex items-center gap-3">
+                      <Avatar r={r} size="h-11 w-11 text-base" />
                       <div className="min-w-0">
                         {r.authorUrl ? (
                           <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="block truncate font-display text-lg font-bold text-navy hover:text-brand">{r.author}</a>
@@ -181,23 +202,24 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
 
               {/* controls */}
               {reviews.length > 1 && (
-                <div className="relative mt-8 flex items-center gap-4 border-t border-navy/10 pt-6">
+                <div className="relative mt-6 flex items-center gap-4 border-t border-navy/10 pt-5">
                   <div className="flex -space-x-2 sm:space-x-1.5 sm:-space-x-0">
                     {reviews.map((x, k) => (
                       <button
                         key={x.id}
                         onClick={() => go(k > i ? 1 : -1, k)}
                         aria-label={`Show review by ${x.author}`}
+                        title={x.author}
                         className={`relative rounded-full transition-all duration-300 ${k === i ? 'z-10 scale-110' : 'opacity-50 grayscale hover:opacity-100 hover:grayscale-0'}`}
                       >
                         <Avatar r={x} size="h-9 w-9 text-sm" ring={k === i ? 'ring-2 ring-brand ring-offset-2' : 'ring-2 ring-white'} />
                       </button>
                     ))}
                   </div>
-                  <span className="ml-auto font-display text-sm font-bold tabular-nums text-navy/40">
+                  <span className="ml-auto hidden whitespace-nowrap font-display text-sm font-bold tabular-nums text-navy/40 sm:inline">
                     <span className="text-navy">{String(i + 1).padStart(2, '0')}</span> / {String(reviews.length).padStart(2, '0')}
                   </span>
-                  <div className="flex gap-2">
+                  <div className="ml-auto flex gap-2 sm:ml-0">
                     <button onClick={() => go(-1)} aria-label="Previous review" className="grid h-11 w-11 place-items-center rounded-full border border-navy/15 text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white">
                       <ArrowLeft className="h-4 w-4" />
                     </button>
@@ -223,7 +245,7 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
       </div>
 
       {data.source !== 'snapshot' && (
-        <p className="container relative mt-14 flex items-center justify-center gap-1.5 text-xs text-navy/40">
+        <p className="container relative mt-10 flex items-center justify-center gap-1.5 text-xs text-navy/40">
           Reviews from <GoogleG className="h-3.5 w-3.5" /> Google · updated automatically
         </p>
       )}

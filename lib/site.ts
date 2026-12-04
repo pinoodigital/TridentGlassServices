@@ -271,7 +271,11 @@ export const faqs = [
   { q: 'Do you offer discounts for seniors?', a: 'Yes, we offer seniors discounts. Mention it when you request a quote and we will apply it.' },
 ];
 
-export const clients = ['CBRE', 'JLL', 'CM3'];
+export const clients = [
+  { name: 'CBRE', logo: '/clients/cbre.png', h: 'h-7 sm:h-9' },
+  { name: 'JLL', logo: '/clients/jll.png', h: 'h-9 sm:h-12' },
+  { name: 'CM3', logo: '/clients/cm3.svg', h: 'h-10 sm:h-14' },
+];
 
 // Show the holiday ribbon at the top of the page (set to false after the holidays).
 export const holiday = {

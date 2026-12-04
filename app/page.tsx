@@ -97,10 +97,16 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:col-span-7">
             {clients.map((c, i) => (
-              <Reveal key={c} delay={i * 0.08}>
-                <div className="lift group relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl border border-navy/10 bg-sand font-display text-2xl font-black tracking-tight text-navy/40 hover:border-brand/40 hover:bg-white hover:text-navy sm:text-4xl">
+              <Reveal key={c.name} delay={i * 0.08}>
+                <div className="lift group relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl border border-navy/10 bg-white px-4 hover:border-brand/40 hover:shadow-card sm:px-8">
                   <span className="shine" />
-                  {c}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={c.logo}
+                    alt={c.name}
+                    loading="lazy"
+                    className={`${c.h} w-auto max-w-full object-contain transition lg:opacity-60 lg:grayscale duration-500 group-hover:scale-105 lg:group-hover:opacity-100 lg:group-hover:grayscale-0`}
+                  />
                 </div>
               </Reveal>
             ))}

@@ -7,9 +7,9 @@
 //    GBP_ACCOUNT_ID, GBP_LOCATION_ID                       (numbers only, e.g. 1234567890)
 //
 // 2) Google Places API (New) — rating, total count and up to 5 reviews (quick to set up)
-//    GOOGLE_PLACES_API_KEY, GOOGLE_PLACE_ID
+//    GOOGLE_PLACES_API_KEY, TRIDENT_PLACE_ID
 //
-// GOOGLE_PLACE_ID is also used for the "Write a review" link.
+// TRIDENT_PLACE_ID is also used for the "Write a review" link.
 // Results are cached and refreshed every 6 hours. With nothing set, the section shows the
 // rating snapshot from lib/site.ts and links to Google — no reviews are ever made up.
 
@@ -42,7 +42,7 @@ const STARS: Record<string, number> = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE:
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 // A Place ID is one word — ignore anything pasted after it (e.g. an address).
-const placeIdEnv = () => env('GOOGLE_PLACE_ID')?.split(/\s+/)[0] || site.googlePlaceId;
+const placeIdEnv = () => env('TRIDENT_PLACE_ID')?.split(/\s+/)[0] || site.googlePlaceId;
 
 function links() {
   const placeId = placeIdEnv();

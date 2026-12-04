@@ -14,7 +14,7 @@ export const site = {
   // Google rating snapshot — used until live Google reviews are connected (see lib/reviews.ts)
   rating: '4.9',
   reviewCount: 102,
-  // Google Business Profile Place ID (Seven Hills listing). GOOGLE_PLACE_ID in Vercel overrides it.
+  // Google Business Profile Place ID (Seven Hills listing). TRIDENT_PLACE_ID in Vercel overrides it.
   googlePlaceId: 'ChIJv8rbqkt9H4ERJNFlsp8a6h8',
   googleReviewsUrl: 'https://www.google.com/search?q=Trident+Glass+Services+Seven+Hills+reviews',
   suburbsCount: 38,

@@ -20,7 +20,7 @@ export async function GET(req: Request) {
     reviewsReturned: d.reviews.length,
     error: d.error ?? null,
     placesKeySet: Boolean(process.env.GOOGLE_PLACES_API_KEY?.trim()),
-    placeIdFromVercel: Boolean(process.env.GOOGLE_PLACE_ID?.trim()),
-    placeIdInUse: process.env.GOOGLE_PLACE_ID?.trim().split(/\s+/)[0] || site.googlePlaceId,
+    placeIdFromVercel: Boolean(process.env.TRIDENT_PLACE_ID?.trim()),
+    placeIdInUse: process.env.TRIDENT_PLACE_ID?.trim().split(/\s+/)[0] || site.googlePlaceId,
   });
 }

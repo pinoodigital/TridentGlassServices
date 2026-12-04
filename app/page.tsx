@@ -105,7 +105,7 @@ export default function Home() {
                     src={c.logo}
                     alt={c.name}
                     loading="lazy"
-                    className={`${c.h} w-auto max-w-full object-contain transition lg:opacity-60 lg:grayscale duration-500 group-hover:scale-105 lg:group-hover:opacity-100 lg:group-hover:grayscale-0`}
+                    className={`${c.h} w-auto max-w-full object-contain transition duration-500 group-hover:scale-105`}
                   />
                 </div>
               </Reveal>

@@ -269,7 +269,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <GoogleReviews />
+      <GoogleReviews above="#F6F4F0" below="#FFFFFF" />
 
       <CtaBand />
     </>

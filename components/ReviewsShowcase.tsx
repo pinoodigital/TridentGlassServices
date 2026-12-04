@@ -50,7 +50,8 @@ function Avatar({ r, size = 'h-11 w-11 text-lg', ring = '' }: { r: Review; size?
 // Google sometimes includes star characters typed by the reviewer — drop them from the quote.
 const tidy = (t: string) => t.replace(/[☆★⭐]+/g, '').replace(/^\s*[-–—:]\s*/, '').trim();
 
-export default function ReviewsShowcase({ data, className = '' }: { data: ReviewData; className?: string }) {
+// above / below: background colours of the neighbouring sections, so the wave edges blend into them.
+export default function ReviewsShowcase({ data, className = '', above = '#000E22', below = '#F6F4F0' }: { data: ReviewData; className?: string; above?: string; below?: string }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { margin: '-120px' });
@@ -79,11 +80,11 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
   const long = text.length > 220;
 
   return (
-    <section id="reviews" ref={ref} className={`relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#fff_50%,#F6F4F0_50%)] py-20 sm:py-28 ${className}`}>
+    <section id="reviews" ref={ref} className={`relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,var(--rv-top)_50%,var(--rv-bottom)_50%)] py-20 sm:py-28 ${className}`} style={{ ['--rv-top' as string]: above, ['--rv-bottom' as string]: below }}>
       {/* wave-shaped warm band — sets the section apart without a hard rectangle */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <svg className="absolute inset-x-0 top-0 h-14 w-full sm:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none">
-          <path d="M0,100 L0,58 C220,18 420,8 690,40 C960,72 1180,70 1440,22 L1440,100 Z" fill="#FC6E08" fillOpacity=".12" />
+          <path d="M0,100 L0,58 C220,18 420,8 690,40 C960,72 1180,70 1440,22 L1440,100 Z" fill="#FC6E08" />
           <path d="M0,100 L0,72 C260,30 470,26 740,56 C1010,86 1220,80 1440,44 L1440,100 Z" fill="#FFF1E5" />
         </svg>
         <div className="absolute inset-x-0 top-14 bottom-14 bg-[#FFF1E5] sm:top-20 sm:bottom-20" />

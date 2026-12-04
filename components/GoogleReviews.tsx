@@ -12,11 +12,11 @@ function ago(iso?: string) {
 }
 
 // Server component: loads Google reviews (cached) and hands them to the animated showcase.
-export default async function GoogleReviews({ className = '' }: { className?: string }) {
+export default async function GoogleReviews({ className = '', above, below }: { className?: string; above?: string; below?: string }) {
   const data = await getReviews();
   const reviews = data.reviews
     .filter((r) => r.rating >= 4)
     .slice(0, 40)
     .map((r) => ({ ...r, relative: r.relative ?? ago(r.time) }));
-  return <ReviewsShowcase className={className} data={{ ...data, reviews }} />;
+  return <ReviewsShowcase className={className} above={above} below={below} data={{ ...data, reviews }} />;
 }

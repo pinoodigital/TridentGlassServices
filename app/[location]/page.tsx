@@ -239,7 +239,7 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
         </div>
       </section>
 
-      <GoogleReviews />
+      <GoogleReviews above="#F6F4F0" below="#FFFFFF" />
 
       <CtaBand />
     </>

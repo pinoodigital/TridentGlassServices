@@ -142,10 +142,12 @@ async function fromPlaces(fresh = false): Promise<ReviewData | null> {
     authorAttribution?: { displayName?: string; uri?: string; photoUri?: string };
   };
   const j = (await res.json()) as { rating?: number; userRatingCount?: number; reviews?: PlaceReview[]; googleMapsUri?: string };
+  if (!j.rating && !j.reviews?.length)
+    throw new Error('Places: this Place ID has no rating or reviews on Google. It is probably not your main Business Profile listing.');
   return {
     source: 'places',
-    rating: j.rating ?? Number(site.rating),
-    total: j.userRatingCount ?? site.reviewCount,
+    rating: j.rating ?? 0,
+    total: j.userRatingCount ?? 0,
     ...links(),
     reviews: (j.reviews ?? []).map((r) => ({
       id: r.name,
@@ -172,4 +174,28 @@ export async function getReviews({ fresh = false } = {}): Promise<ReviewData> {
     }
   }
   return { source: 'snapshot', rating: Number(site.rating), total: site.reviewCount, reviews: [], ...links(), error };
+}
+
+/** Find candidate listings by name, to pick the right Place ID (used by /api/reviews-status?find=...). */
+export async function findPlaces(query: string) {
+  const key = env('GOOGLE_PLACES_API_KEY');
+  if (!key) return { error: 'GOOGLE_PLACES_API_KEY is not set' };
+  const res = await fetch('https://places.googleapis.com/v1/places:searchText', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': key,
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount',
+    },
+    body: JSON.stringify({ textQuery: query, regionCode: 'AU' }),
+    cache: 'no-store',
+  });
+  const j = (await res.json()) as {
+    places?: { id: string; displayName?: { text?: string }; formattedAddress?: string; rating?: number; userRatingCount?: number }[];
+    error?: { message?: string };
+  };
+  if (!res.ok) return { error: `Places ${res.status}: ${j.error?.message ?? ''}` };
+  return {
+    results: (j.places ?? []).map((p) => ({ placeId: p.id, name: p.displayName?.text, address: p.formattedAddress, rating: p.rating ?? null, reviews: p.userRatingCount ?? 0 })),
+  };
 }

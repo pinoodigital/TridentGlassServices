@@ -79,10 +79,44 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
   const long = text.length > 220;
 
   return (
-    <section id="reviews" ref={ref} className={`relative scroll-mt-20 overflow-hidden bg-white py-16 sm:py-20 ${className}`}>
-      {/* backdrop */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,rgba(252,110,8,.08),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(0,23,54,.05),transparent_40%)]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[.35] [background-image:radial-gradient(rgba(0,23,54,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(180deg,transparent,#000_30%,#000_70%,transparent)]" />
+    <section id="reviews" ref={ref} className={`relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#fff_50%,#F6F4F0_50%)] py-20 sm:py-28 ${className}`}>
+      {/* wave-shaped warm band — sets the section apart without a hard rectangle */}
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <svg className="absolute inset-x-0 top-0 h-14 w-full sm:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d="M0,100 L0,58 C220,18 420,8 690,40 C960,72 1180,70 1440,22 L1440,100 Z" fill="#FC6E08" fillOpacity=".12" />
+          <path d="M0,100 L0,72 C260,30 470,26 740,56 C1010,86 1220,80 1440,44 L1440,100 Z" fill="#FFF1E5" />
+        </svg>
+        <div className="absolute inset-x-0 top-14 bottom-14 bg-[#FFF1E5] sm:top-20 sm:bottom-20" />
+        <svg className="absolute inset-x-0 bottom-0 h-14 w-full sm:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d="M0,0 L0,46 C250,86 500,90 760,58 C1020,26 1230,22 1440,62 L1440,0 Z" fill="#FC6E08" fillOpacity=".12" />
+          <path d="M0,0 L0,30 C240,70 500,74 770,42 C1040,10 1240,8 1440,44 L1440,0 Z" fill="#FFF1E5" />
+        </svg>
+        {/* soft glows */}
+        <motion.div
+          className="absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-brand/20 blur-[90px]"
+          animate={reduce ? undefined : { x: [0, 40, 0], y: [0, -20, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute -right-20 bottom-1/4 h-96 w-96 rounded-full bg-[#FBBC04]/20 blur-[100px]"
+          animate={reduce ? undefined : { x: [0, -30, 0], y: [0, 24, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {/* faint stars sprinkled across the band */}
+        {[
+          ['8%', '28%', 14], ['18%', '78%', 10], ['46%', '18%', 12], ['52%', '84%', 9], ['92%', '30%', 12], ['84%', '74%', 16],
+        ].map(([l, t, sz], k) => (
+          <motion.span
+            key={k}
+            className="absolute text-brand/25"
+            style={{ left: l as string, top: t as string }}
+            animate={reduce ? undefined : { rotate: [0, 20, 0], scale: [1, 1.15, 1] }}
+            transition={{ duration: 6 + k, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <Star className="fill-current" style={{ width: sz as number, height: sz as number }} />
+          </motion.span>
+        ))}
+      </div>
 
       <div className={`container relative grid items-center gap-10 lg:gap-14 ${r ? 'lg:grid-cols-12' : ''}`}>
         {/* summary */}
@@ -92,7 +126,7 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
             What Sydney says <span className="text-brand">about&nbsp;us.</span>
           </h2>
 
-          <div className={`mt-6 inline-flex items-center gap-4 rounded-2xl bg-sand/70 px-5 py-4 ring-1 ring-navy/5 ${r ? '' : 'justify-center'}`}>
+          <div className={`mt-6 inline-flex items-center gap-4 rounded-2xl bg-white/80 px-5 py-4 shadow-[0_20px_40px_-25px_rgba(0,23,54,.35)] ring-1 ring-navy/5 backdrop-blur ${r ? '' : 'justify-center'}`}>
             <p className="font-display text-5xl font-black leading-none tracking-tighter text-navy sm:text-6xl">{data.rating.toFixed(1)}</p>
             <div>
               <Stars n={data.rating} className="h-5 w-5 sm:h-6 sm:w-6" animate={!reduce} />
@@ -120,7 +154,7 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
             <a href={data.writeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !px-3 !py-3.5 !text-sm sm:!px-6 sm:!text-base">
               <PenLine className="h-4 w-4" /> Write a review
             </a>
-            <a href={data.readUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !px-3 !py-3.5 !text-sm sm:!px-6 sm:!text-base">
+            <a href={data.readUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !bg-white/70 hover:!bg-navy !px-3 !py-3.5 !text-sm sm:!px-6 sm:!text-base">
               <span className="sm:hidden">All reviews</span><span className="hidden sm:inline">Read all on Google</span> <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -154,7 +188,7 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
               <div className="relative flex items-center gap-3">
                 <Stars n={r.rating} />
                 <span className="whitespace-nowrap text-sm text-navy/45">{r.relative}</span>
-                <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1.5 text-xs font-semibold text-navy/70">
+                <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#FFF1E5] px-3 py-1.5 text-xs font-semibold text-navy/70">
                   <GoogleG className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Google review</span>
                 </span>
               </div>
@@ -245,7 +279,7 @@ export default function ReviewsShowcase({ data, className = '' }: { data: Review
       </div>
 
       {data.source !== 'snapshot' && (
-        <p className="container relative mt-10 flex items-center justify-center gap-1.5 text-xs text-navy/40">
+        <p className="container relative mt-10 flex items-center justify-center gap-1.5 text-xs text-navy/50">
           Reviews from <GoogleG className="h-3.5 w-3.5" /> Google · updated automatically
         </p>
       )}
